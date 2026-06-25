@@ -56,7 +56,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#demo">Demo</a></li>
+        <li><a href="#demo">Projects</a></li>
         <li><a href="#achievements">Achievements</a></li>
         <li><a href="#contact">Contact</a></li>
         <li>
@@ -198,34 +198,119 @@
     <!-- FEATURED DEMO -->
     <section id="demo" class="section section--alt" aria-labelledby="demo-title">
       <div class="container">
-        <h2 id="demo-title" class="section__title"><span class="section__num">04</span> Featured Demo</h2>
+        <h2 id="demo-title" class="section__title"><span class="section__num">04</span> Featured Projects</h2>
         <article class="demo-card">
           <div class="demo-card__body">
-            <p class="demo-card__kicker">Open-source · production-quality</p>
-            <h3 class="demo-card__title">Order Events Service</h3>
+            <p class="demo-card__kicker">Open-source · event-driven</p>
+            <h3 class="demo-card__title">Kafka Order Events</h3>
             <p class="demo-card__desc">
-              A Spring Boot 3 microservice that models an order-events domain end to end:
-              a REST API persists orders to <strong>PostgreSQL</strong>, publishes events to
-              <strong>Apache Kafka</strong>, consumes them in a listener, and serves reads through a
-              <strong>Redis</strong> cache. Layered architecture, DTOs, validation, centralized error
-              handling, JUnit + Mockito unit tests and a Testcontainers integration test — all
-              runnable with a single <code>docker compose up</code>.
+              An event-driven service that publishes JSON order events from a REST API to
+              <strong>Apache Kafka</strong> and consumes them with a <strong>@KafkaListener</strong>,
+              using message keys for order-based partitioning. Runs Kafka in <strong>KRaft mode</strong>
+              (no ZooKeeper) with a Kafka UI, all via a single <code>docker compose up</code>.
             </p>
             <ul class="tags" aria-label="Tech stack">
-              <li>Java 17</li><li>Spring Boot 3</li><li>Kafka</li><li>Redis</li><li>PostgreSQL</li><li>Testcontainers</li><li>Docker</li>
+              <li>Java 17</li><li>Spring Boot 4</li><li>Apache Kafka</li><li>KRaft</li><li>Kafka UI</li><li>Docker Compose</li><li>JUnit 5</li>
             </ul>
             <div class="demo-card__cta">
-              <a class="btn btn--primary" href="https://github.com/Pratap-shiv" target="_blank" rel="noopener">View source ↗</a>
-              <a class="btn btn--ghost" href="https://github.com/Pratap-shiv" target="_blank" rel="noopener">Live demo ↗</a>
+              <a class="btn btn--primary" href="https://github.com/Pratap-shiv/kafka-order-events" target="_blank" rel="noopener">View source ↗</a>
             </div>
-            <p class="note note--tight">Replace the links above with the deployed repo &amp; demo URLs once published.</p>
           </div>
           <div class="demo-card__diagram" aria-hidden="true">
-            <pre class="ascii">REST  ──►  Service  ──►  PostgreSQL
-                 │
-                 ├──►  Kafka  ──►  Listener
-                 │
-                 └──►  Redis (cache)</pre>
+            <pre class="ascii">POST /api/orders ─► Producer ─► Kafka
+                                  (KRaft)
+                                    │
+GET /api/orders/events ◄─ @KafkaListener
+
+            Kafka UI :8088</pre>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-card__body">
+            <p class="demo-card__kicker">Open-source · caching</p>
+            <h3 class="demo-card__title">Redis Product Cache</h3>
+            <p class="demo-card__desc">
+              A product API that uses <strong>Redis</strong> as a Spring cache provider —
+              <strong>@Cacheable</strong> for slow lookups, <strong>@CachePut</strong> to refresh, and
+              <strong>@CacheEvict</strong> to invalidate — with a TTL driven from environment variables
+              and cache visibility through Actuator. The first lookup is slow (~1.2s); cached reads are
+              near-instant. One-command Docker Compose setup.
+            </p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Java 17</li><li>Spring Boot 4</li><li>Spring Cache</li><li>Spring Data Redis</li><li>Redis 7</li><li>Actuator</li><li>Docker Compose</li>
+            </ul>
+            <div class="demo-card__cta">
+              <a class="btn btn--primary" href="https://github.com/Pratap-shiv/redis-product-cache" target="_blank" rel="noopener">View source ↗</a>
+            </div>
+          </div>
+          <div class="demo-card__diagram" aria-hidden="true">
+            <pre class="ascii">GET /api/products/{id}
+        │ @Cacheable  (miss ≈1.2s)
+        ▼
+    Redis 7  ◄─ @CachePut / @CacheEvict
+    (TTL from env)</pre>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-card__body">
+            <p class="demo-card__kicker">Open-source · containerized</p>
+            <h3 class="demo-card__title">Docker Task Manager</h3>
+            <p class="demo-card__desc">
+              A task-management REST API built to demonstrate production-style Docker skills:
+              a multi-stage <strong>Dockerfile</strong>, <strong>Docker Compose</strong> networking with
+              health checks and volumes, <strong>PostgreSQL 16</strong> with <strong>Flyway</strong>
+              migrations, externalized config, and <strong>Testcontainers</strong> tests wired up in a
+              GitHub Actions CI pipeline.
+            </p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Java 17</li><li>Spring Boot 3</li><li>Spring Data JPA</li><li>PostgreSQL 16</li><li>Flyway</li><li>Testcontainers</li><li>GitHub Actions</li>
+            </ul>
+            <div class="demo-card__cta">
+              <a class="btn btn--primary" href="https://github.com/Pratap-shiv/docker-task-manager" target="_blank" rel="noopener">View source ↗</a>
+            </div>
+          </div>
+          <div class="demo-card__diagram" aria-hidden="true">
+            <pre class="ascii">REST /api/tasks ─► Spring Data JPA
+                          │
+                          ▼
+                   PostgreSQL 16
+                    ▲ Flyway migrations
+
+  Actuator health · Testcontainers (CI)</pre>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-card__body">
+            <p class="demo-card__kicker">Open-source · Spring Cloud</p>
+            <h3 class="demo-card__title">Spring Cloud Microservices</h3>
+            <p class="demo-card__desc">
+              A multi-service system wired together with Spring Cloud: a <strong>Gateway</strong>
+              as the single entry point secured by <strong>Spring Security + JWT</strong>,
+              <strong>Eureka</strong> service discovery, a centralized <strong>Config Server</strong>,
+              and service-to-service calls via <strong>OpenFeign</strong> with a
+              <strong>Resilience4j</strong> circuit-breaker fallback. Includes Zipkin distributed
+              tracing. Five independently runnable services on Java 17 / Spring Boot 4.
+            </p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Java 17</li><li>Spring Boot 4</li><li>Spring Cloud</li><li>Eureka</li><li>API Gateway</li><li>OpenFeign</li><li>Resilience4j</li><li>JWT</li>
+            </ul>
+            <div class="demo-card__cta">
+              <a class="btn btn--primary" href="https://github.com/Pratap-shiv/spring-cloud-microservice-demo" target="_blank" rel="noopener">View source ↗</a>
+              <a class="btn btn--ghost" href="https://github.com/Pratap-shiv/spring-cloud-microservice-demo#readme" target="_blank" rel="noopener">Architecture &amp; setup ↗</a>
+            </div>
+          </div>
+          <div class="demo-card__diagram" aria-hidden="true">
+            <pre class="ascii">Client ─► Gateway :8080  (JWT auth)
+               │
+       ┌───────┴────────┐
+  User svc :8082   Census svc :8081
+                        │ OpenFeign
+                        └─► User svc  (Resilience4j)
+
+  Config :8888  ·  Eureka :8761</pre>
           </div>
         </article>
       </div>

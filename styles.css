@@ -161,6 +161,7 @@ a:hover { text-decoration: underline; }
 
 /* ===== Featured demo ===== */
 .demo-card { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.demo-card + .demo-card { margin-top: 1.5rem; }
 .demo-card__body { padding: 1.8rem; }
 .demo-card__kicker { color: var(--accent); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 .demo-card__title { font-size: 1.6rem; font-weight: 700; margin: .35rem 0 .8rem; }
