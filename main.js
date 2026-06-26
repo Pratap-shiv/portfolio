@@ -100,9 +100,13 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---- Contact form: builds a mailto so no backend is needed (keeps phone private) ---- */
+  /* ---- Contact form: submits to Web3Forms so messages arrive in the inbox directly.
+         Falls back to a mailto: draft if the access key hasn't been configured yet. ---- */
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");
+  var submitBtn = document.getElementById("cf-submit");
+  var EMAIL = "shivpratapnbd@gmail.com";
+
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -119,12 +123,46 @@
         return;
       }
 
-      var subject = encodeURIComponent("Portfolio enquiry from " + name);
-      var body = encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
-      window.location.href = "mailto:shivpratapnbd@gmail.com?subject=" + subject + "&body=" + body;
-      setStatus("Opening your email app…", "is-ok");
-      form.reset();
+      var accessKey = (form.access_key && form.access_key.value) || "";
+
+      // Not configured yet → graceful fallback to a pre-filled email draft.
+      if (!accessKey || accessKey.indexOf("YOUR-WEB3FORMS") !== -1) {
+        var subject = encodeURIComponent("Portfolio enquiry from " + name);
+        var body = encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
+        window.location.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
+        setStatus("Opening your email app…", "is-ok");
+        return;
+      }
+
+      // Configured → send directly via Web3Forms, no email client needed.
+      setBusy(true);
+      setStatus("Sending…", "");
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(form)
+      })
+        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (r) {
+          if (r.ok && r.data && r.data.success) {
+            form.reset();
+            setStatus("Thanks, " + name + " — your message was sent. I'll get back to you soon.", "is-ok");
+          } else {
+            setStatus("Couldn't send right now. Please email me at " + EMAIL + ".", "is-error");
+          }
+        })
+        .catch(function () {
+          setStatus("Network error. Please email me at " + EMAIL + ".", "is-error");
+        })
+        .finally(function () { setBusy(false); });
     });
+  }
+
+  function setBusy(busy) {
+    if (!submitBtn) return;
+    submitBtn.disabled = busy;
+    submitBtn.textContent = busy ? "Sending…" : "Send message";
   }
   function setStatus(msg, cls) {
     if (!status) return;

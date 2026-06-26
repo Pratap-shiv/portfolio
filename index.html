@@ -371,7 +371,15 @@ GET /api/orders/events ◄─ @KafkaListener
             </li>
           </ul>
 
-          <form class="contact__form" id="contact-form" novalidate>
+          <form class="contact__form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <!-- Web3Forms: get a free access key at https://web3forms.com (enter shivpratapnbd@gmail.com).
+                 Paste it below — it's a public key, safe to commit; it only delivers to your email. -->
+            <input type="hidden" name="access_key" value="fd672721-54fe-46cc-9a78-0a90bc22d153" />
+            <input type="hidden" name="subject" value="New message from your portfolio" />
+            <input type="hidden" name="from_name" value="Portfolio contact form" />
+            <!-- Honeypot: hidden from humans, catches spam bots -->
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+
             <p class="form-row">
               <label for="cf-name">Name</label>
               <input type="text" id="cf-name" name="name" autocomplete="name" required />
@@ -384,7 +392,7 @@ GET /api/orders/events ◄─ @KafkaListener
               <label for="cf-msg">Message</label>
               <textarea id="cf-msg" name="message" rows="4" required></textarea>
             </p>
-            <button type="submit" class="btn btn--primary">Send message</button>
+            <button type="submit" class="btn btn--primary" id="cf-submit">Send message</button>
             <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
           </form>
         </div>
