@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
-import { Coffee } from 'lucide-react'
+import { JavaMark } from '@/components/icons/JavaMark'
 import { orbitingTech } from '@/data/techStack'
 import { FloatingIconCards, FloatingIcons } from './FloatingIcons'
 import { JavaSphere } from './JavaSphere'
@@ -69,9 +69,9 @@ export default function JavaScene({ active, compact, reduced }: Props) {
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-visible">
         <div
           ref={glyph}
-          className="absolute top-0 left-0 z-2 text-electric-300 opacity-0 drop-shadow-[0_0_14px_rgb(56_189_248/0.9)] will-change-transform"
+          className="absolute top-0 left-0 z-2 opacity-0 drop-shadow-[0_0_14px_rgb(56_189_248/0.85)] will-change-transform"
         >
-          <Coffee className={compact ? 'size-7' : 'size-9'} strokeWidth={1.6} />
+          <JavaMark gradient className={compact ? 'size-9' : 'size-12'} strokeWidth={1.5} />
         </div>
         <FloatingIconCards items={orbitingTech} cards={cards} compact={compact} />
       </div>

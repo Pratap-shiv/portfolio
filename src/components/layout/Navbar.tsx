@@ -106,8 +106,7 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <Button
               href={profile.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
+              download={profile.resumeFileName}
               size="sm"
               variant="outline"
               leftIcon={<FileText />}
@@ -177,7 +176,7 @@ export function Navbar() {
                 ))}
               </ul>
               <div className="mt-2 border-t border-white/5 p-2 pt-3">
-                <Button href={profile.resumeUrl} target="_blank" rel="noreferrer" leftIcon={<FileText />} className="w-full">
+                <Button href={profile.resumeUrl} download={profile.resumeFileName} leftIcon={<FileText />} className="w-full">
                   Download Resume
                 </Button>
               </div>
