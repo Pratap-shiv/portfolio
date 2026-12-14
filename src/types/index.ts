@@ -191,3 +191,23 @@ export type EducationEntry = {
   period: string
   gpa: { value: number; scale: number }
 }
+
+/* ---------- Contact ---------- */
+
+export type ContactMethod = {
+  id: string
+  label: string
+  /** What is shown, e.g. the address or handle */
+  value: string
+  description: string
+  href: string
+  icon: IconComponent
+  tone: Tone
+  /** Text the link announces, e.g. "Send an email" */
+  action: string
+  external?: boolean
+  /** File name for download links */
+  download?: string
+  /** Offer a copy-to-clipboard button for `value` */
+  copyable?: boolean
+}

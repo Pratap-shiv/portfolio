@@ -1,50 +1,28 @@
 import type { ComponentType } from 'react'
 import { MotionConfig } from 'framer-motion'
-import { Footer, Navbar, Section, SmoothScroll } from '@/components/layout'
-import { GlassCard, GradientText, SectionHeading } from '@/components/ui'
-import { pageSections, sectionEyebrow } from '@/data/navigation'
+import { Footer, Navbar, SmoothScroll } from '@/components/layout'
+import { pageSections } from '@/data/navigation'
 import { About } from '@/sections/About'
 import { Architecture } from '@/sections/Architecture'
+import { Contact } from '@/sections/Contact'
 import { Education } from '@/sections/Education'
 import { Experience } from '@/sections/Experience'
 import { Hero } from '@/sections/Hero'
 import { Projects } from '@/sections/Projects'
 import { Skills } from '@/sections/Skills'
-import type { NavItem } from '@/types'
 
 /*
  * App shell: smooth scroll → navbar → hero → sections → footer.
- * Section order comes from data/navigation.ts. Sections without a component
- * yet render a neutral placeholder.
+ * Section order comes from data/navigation.ts; each id maps to its component here.
  */
-const sectionComponents: Partial<Record<string, ComponentType>> = {
+const sectionComponents: Record<string, ComponentType> = {
   about: About,
   skills: Skills,
   architecture: Architecture,
   projects: Projects,
   experience: Experience,
   education: Education,
-}
-
-function SectionPlaceholder({ item }: { item: NavItem }) {
-  return (
-    <Section id={item.id}>
-      <div className="flex flex-col gap-12">
-        <SectionHeading
-          eyebrow={sectionEyebrow(item.id)}
-          title={
-            <>
-              {item.label} <GradientText variant="plasma">coming soon</GradientText>
-            </>
-          }
-          description="Placeholder section, to be built next."
-        />
-        <GlassCard className="flex min-h-40 items-center justify-center text-sm text-muted">
-          Content for this section will be added once the details are confirmed.
-        </GlassCard>
-      </div>
-    </Section>
-  )
+  contact: Contact,
 }
 
 function App() {
@@ -68,7 +46,7 @@ function App() {
             <Hero />
             {pageSections.map((item) => {
               const Component = sectionComponents[item.id]
-              return Component ? <Component key={item.id} /> : <SectionPlaceholder key={item.id} item={item} />
+              return Component ? <Component key={item.id} /> : null
             })}
           </main>
 
