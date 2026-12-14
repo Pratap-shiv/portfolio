@@ -1,15 +1,12 @@
-import type { ComponentType, SVGProps } from 'react'
 import { Container, Database, Layers, Leaf, Zap } from 'lucide-react'
 import { JavaMark } from '@/components/icons/JavaMark'
-
-/** Any SVG icon component: Lucide icons or our own marks. */
-export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
+import type { IconComponent, Tone } from '@/types'
 
 export type Tech = {
   name: string
   icon: IconComponent
   /** Accent used for the icon and glow */
-  tone: 'blue' | 'purple'
+  tone: Tone
 }
 
 /** Technology pills shown under the hero introduction. */

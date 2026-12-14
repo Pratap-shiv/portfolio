@@ -50,6 +50,19 @@
       transform: translateY(10px) scale(0.9);
     }
   }
+
+  /* Data pulses travelling along architecture connectors */
+  --animate-flow-x: flow-x 2.4s linear infinite;
+  --animate-flow-y: flow-y 2.4s linear infinite;
+
+  @keyframes flow-x {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  @keyframes flow-y {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(100%); }
+  }
 }
 
 @layer base {

@@ -1,0 +1,177 @@
+import {
+  Boxes,
+  Database,
+  Layers,
+  Leaf,
+  ShieldCheck,
+  Smartphone,
+  Webhook,
+  Workflow,
+  Zap,
+} from 'lucide-react'
+import { JavaMark } from '@/components/icons/JavaMark'
+import type { ArchitectureCase } from '@/types'
+
+// Source: public/resume.pdf. Highlights = built and running; roadmap = planned only.
+
+export const architectureCases: ArchitectureCase[] = [
+  {
+    id: 'mi-census',
+    name: 'MI-Census',
+    context: 'Government field data collection platform',
+    role: 'Sole backend engineer',
+    period: 'Mar 2024 – Present',
+    organisation: 'Velocis System Pvt. Ltd.',
+    status: { label: 'In production', kind: 'production' },
+    summary:
+      'A Spring Boot and Hibernate system with a mobile-first frontend that replaced paper-based census collection. I designed and built the full system.',
+    flow: [
+      {
+        node: { id: 'field-users', label: 'Field Users', detail: 'Mobile-first jQuery / HTML5', icon: Smartphone },
+        linkLabel: 'AES + SSL',
+      },
+      { node: { id: 'rest-api', label: 'Secure REST APIs', detail: 'Designed from scratch', icon: ShieldCheck } },
+      { node: { id: 'spring-boot', label: 'Spring Boot', detail: 'Application layer', icon: Leaf } },
+      { node: { id: 'hibernate', label: 'Hibernate', detail: 'Tuned fetch strategies', icon: Layers } },
+      { node: { id: 'database', label: 'Database', detail: 'Indexed for growth', icon: Database } },
+    ],
+    highlights: [
+      {
+        id: 'aes',
+        label: 'AES encryption',
+        detail: 'Data travelling between the mobile clients and the server is AES-encrypted.',
+        nodes: ['field-users', 'rest-api'],
+      },
+      {
+        id: 'ssl',
+        label: 'SSL',
+        detail: 'All client–server traffic runs over SSL. Together with AES, this kept the platform at zero security incidents post-launch.',
+        nodes: ['field-users', 'rest-api'],
+      },
+      {
+        id: 'indexing',
+        label: 'Database indexing',
+        detail: 'Indexes tuned so performance held as record volume grew, with no additional infrastructure.',
+        nodes: ['database'],
+      },
+      {
+        id: 'fetch',
+        label: 'Hibernate fetch optimization',
+        detail: 'Fetch strategies optimized to keep queries efficient as data grew.',
+        nodes: ['hibernate'],
+      },
+    ],
+    outcomes: [
+      'Submission turnaround cut from days to real time',
+      'Thousands of field users entering data concurrently with no performance degradation',
+      'Zero security incidents post-launch',
+    ],
+  },
+  {
+    id: 'itms',
+    name: 'ITMS',
+    context: 'Integrated Terminal Management System for CONCOR',
+    role: 'Junior Software Engineer',
+    period: 'Aug 2022 – Mar 2024',
+    organisation: 'Velocis System Pvt. Ltd.',
+    status: { label: 'In production', kind: 'production' },
+    summary:
+      "Spring microservices on OracleDB powering container terminal workflows for CONCOR, one of India's largest government rail freight operators.",
+    flow: [
+      { node: { id: 'microservices', label: 'Spring Microservices', detail: 'Backend services', icon: Boxes } },
+      { node: { id: 'oracle', label: 'OracleDB', detail: 'System of record', icon: Database } },
+      { node: { id: 'workflows', label: 'Terminal Management Workflows', detail: 'Container terminal operations', icon: Workflow } },
+    ],
+    highlights: [
+      {
+        id: 'spring-security',
+        label: 'Spring Security',
+        detail: "Spring Security with strong authentication, which passed CONCOR's production security review on first submission.",
+        nodes: ['microservices'],
+      },
+      {
+        id: 'tls',
+        label: 'SSL/TLS',
+        detail: 'Service traffic secured with SSL/TLS.',
+        nodes: ['microservices'],
+      },
+      {
+        id: 'profiling',
+        label: 'Performance profiling',
+        detail: 'Targeted profiling found and removed processing bottlenecks, reducing delays in daily terminal operations.',
+        nodes: ['microservices', 'workflows'],
+      },
+      {
+        id: 'deployment',
+        label: 'Production deployment',
+        detail: 'Owned end-to-end deployment: environment configuration, stakeholder coordination and go-live with zero downtime.',
+        nodes: ['microservices', 'oracle', 'workflows'],
+      },
+    ],
+    outcomes: [
+      'Frontend load times reduced by 20% on the live platform (jQuery, TypeScript, Thymeleaf refactor)',
+      "Passed CONCOR's production security review on first submission",
+      'Zero-downtime go-live',
+    ],
+  },
+  {
+    id: 'smartdesk',
+    name: 'SmartDesk',
+    context: 'Open-source support ticket platform',
+    role: 'Personal project',
+    period: 'Dec 2026 – Present',
+    organisation: 'Open source',
+    status: { label: 'In development', kind: 'development' },
+    summary:
+      'A ticket-service REST API (create, list, get, status update) built to production standards, running as a Docker Compose stack with PostgreSQL and Redis.',
+    flow: [
+      { node: { id: 'api', label: 'REST API', detail: 'Ticket endpoints', icon: Webhook } },
+      {
+        node: { id: 'spring', label: 'Spring Boot', detail: 'Java 21 · Spring Boot 4', icon: JavaMark },
+        branch: { node: { id: 'redis', label: 'Redis', detail: 'Spring Cache · 10-min TTL', icon: Zap }, linkLabel: 'cached reads' },
+      },
+      { node: { id: 'postgres', label: 'PostgreSQL', detail: 'v16 · Flyway schema', icon: Database } },
+    ],
+    highlights: [
+      {
+        id: 'java21',
+        label: 'Java 21',
+        detail: 'Built on Java 21, with record DTOs and Bean Validation.',
+        nodes: ['spring'],
+      },
+      {
+        id: 'boot4',
+        label: 'Spring Boot 4',
+        detail: 'Spring Boot 4 REST API returning RFC 9457 ProblemDetail error responses.',
+        nodes: ['api', 'spring'],
+      },
+      {
+        id: 'flyway',
+        label: 'Flyway',
+        detail: 'The schema is owned by Flyway migrations; Hibernate runs in validate-only mode.',
+        nodes: ['postgres'],
+      },
+      {
+        id: 'redis-cache',
+        label: 'Redis caching',
+        detail: 'Ticket reads are cached with Spring Cache, a JSON serializer and a 10-minute TTL. SQL logs confirm repeat reads are served from Redis without hitting the database.',
+        nodes: ['spring', 'redis'],
+      },
+      {
+        id: 'compose',
+        label: 'Docker Compose',
+        detail: 'Multi-stage Dockerfile (cached dependency layer, JRE Alpine runtime, non-root user) and a Compose stack, with secrets kept in a git-ignored .env.',
+        nodes: ['spring', 'postgres', 'redis'],
+      },
+      {
+        id: 'health',
+        label: 'Health checks',
+        detail: 'The app container starts only after PostgreSQL and Redis pass their health checks.',
+        nodes: ['spring', 'postgres', 'redis'],
+      },
+    ],
+    outcomes: ['Repeat ticket reads served from Redis without hitting the database, verified through SQL logs'],
+    roadmap: ['Cache eviction', 'Rate limiting', 'Kafka-based notification service', 'API gateway', 'Testcontainers tests', 'CI pipeline'],
+    link: { label: 'View on GitHub', href: 'https://github.com/Pratap-shiv/smartdesk' },
+  },
+]
