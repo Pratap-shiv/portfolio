@@ -1,6 +1,6 @@
 import type { CareerMilestone, EducationEntry, ExperienceRole } from '@/types'
 
-// Source: public/resume.pdf. Responsibilities, dates and results are taken from it verbatim or near-verbatim.
+// Source: public/resume.pdf (Dec 2026). Responsibilities, dates and results are taken from it verbatim or near-verbatim.
 
 /** Most recent first. */
 export const experienceRoles: ExperienceRole[] = [
@@ -13,21 +13,21 @@ export const experienceRoles: ExperienceRole[] = [
     current: true,
     project: { name: 'MI-Census', description: 'Government Field Data Collection Platform' },
     responsibilities: [
-      'Sole backend engineer: designed and built the full system.',
-      'Developed the Spring Boot and Hibernate backend.',
-      'Built the mobile-first jQuery/HTML5 frontend.',
+      'Designed and built the backend and REST APIs consumed by the field data-collection mobile app, serving 50,000+ users.',
+      'Documented the REST APIs with Swagger/OpenAPI.',
       'Replaced paper-based census collection, cutting submission turnaround from days to real time.',
-      'Architected REST APIs supporting thousands of concurrent field users without performance degradation.',
-      'Optimized Hibernate fetch strategies and database indexing.',
-      'Secured data in transit using AES encryption and SSL.',
+      'Built the companion web application (Spring Boot, Spring Security, Hibernate, PostgreSQL, Thymeleaf, JavaScript) used to validate submitted census data and track collection progress.',
+      'Deployed on Apache Tomcat with Apache HTTP Server on Linux.',
+      'Optimized Hibernate fetch strategies and database indexing so performance held as record volume grew, with no additional infrastructure.',
+      'Secured all data in transit between mobile clients and the server using AES encryption and SSL.',
       'Achieved zero security incidents post-launch.',
     ],
     achievements: [
       { value: 'Real time', label: 'Submission turnaround, down from days', tone: 'blue' },
-      { value: '1000s', label: 'Concurrent field users, no degradation', tone: 'purple' },
+      { value: '50,000+', label: 'Users served by the field app', tone: 'purple' },
       { value: 'Zero', label: 'Security incidents post-launch', tone: 'blue' },
     ],
-    tags: ['Java', 'Spring Boot', 'Hibernate', 'REST APIs', 'jQuery', 'HTML5', 'AES', 'SSL'],
+    tags: ['Java', 'Spring Boot', 'Spring Security', 'Hibernate', 'PostgreSQL', 'Swagger/OpenAPI', 'Thymeleaf', 'JavaScript', 'Tomcat', 'Linux', 'AES', 'SSL'],
     tone: 'blue',
   },
   {
@@ -38,9 +38,9 @@ export const experienceRoles: ExperienceRole[] = [
     period: 'Aug 2022 – Mar 2024',
     project: { name: 'ITMS', description: 'Integrated Terminal Management System (CONCOR)' },
     responsibilities: [
-      'Built the Spring Microservices backend on OracleDB.',
-      'Worked on container terminal workflows.',
-      'Reduced frontend load times by 20% using jQuery, TypeScript and Thymeleaf.',
+      'Built the Spring Microservices backend on OracleDB as part of a 15-engineer team.',
+      "Powered container terminal workflows for CONCOR, one of India's largest government rail freight operators.",
+      'Cut page load times from 30 seconds to 2–3 seconds on a live production platform by refactoring the UI layer with jQuery, TypeScript and Thymeleaf.',
       'Implemented Spring Security with SSL/TLS and strong authentication.',
       "Passed CONCOR's production security review on first submission.",
       'Identified and eliminated processing bottlenecks through performance profiling.',
@@ -49,7 +49,7 @@ export const experienceRoles: ExperienceRole[] = [
       'Delivered go-live with zero downtime.',
     ],
     achievements: [
-      { value: '20%', label: 'Faster frontend load times', tone: 'purple' },
+      { value: '30s → 2–3s', label: 'Page load times on the live platform', tone: 'purple' },
       { value: '1st try', label: 'Passed CONCOR production security review', tone: 'blue' },
       { value: 'Zero', label: 'Downtime at go-live', tone: 'purple' },
     ],

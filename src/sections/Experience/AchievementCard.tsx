@@ -13,7 +13,7 @@ export function AchievementCard({ value, label, tone, className }: Achievement &
         className,
       )}
     >
-      <p className={cn('w-24 shrink-0 text-xl font-semibold tracking-tight sm:w-auto sm:text-2xl', blue ? 'text-gradient' : 'text-gradient-plasma')}>{value}</p>
+      <p className={cn('w-28 shrink-0 whitespace-nowrap text-lg font-semibold tracking-tight sm:w-auto sm:text-2xl', blue ? 'text-gradient' : 'text-gradient-plasma')}>{value}</p>
       <p className="text-xs leading-snug text-muted">{label}</p>
     </div>
   )

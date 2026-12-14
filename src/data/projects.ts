@@ -1,7 +1,7 @@
 import { Container, MapPinned, Ticket } from 'lucide-react'
 import type { Project } from '@/types'
 
-// Source: public/resume.pdf. Every claim, result and responsibility below comes
+// Source: public/resume.pdf (Dec 2026). Every claim, result and responsibility below comes
 // from it. `implementation` = built and running; `roadmap` = planned only.
 
 export const projects: Project[] = [
@@ -10,7 +10,7 @@ export const projects: Project[] = [
     name: 'MI-Census',
     category: 'Flagship · Government platform',
     tagline: 'Government field data collection platform',
-    role: 'Sole backend engineer',
+    role: 'Software Engineer · backend owner',
     organisation: 'Velocis System Pvt. Ltd.',
     period: 'Mar 2024 – Present',
     status: { label: 'In production', kind: 'production' },
@@ -18,28 +18,32 @@ export const projects: Project[] = [
     accent: 'blue',
     icon: MapPinned,
     summary:
-      'Replaced paper-based census collection with a Spring Boot platform used by thousands of field users. I designed and built the full system as its sole backend engineer.',
-    cardHighlights: ['Days to real-time submissions', 'Thousands of concurrent field users', 'Zero security incidents post-launch'],
-    tags: ['Java', 'Spring Boot', 'REST APIs', 'Hibernate', 'SQL database'],
+      'Backend and REST APIs for a government census platform serving 50,000+ users through an Android field app, replacing paper-based collection and cutting submission turnaround from days to real time.',
+    cardHighlights: ['50,000+ users served', 'Days to real-time submissions', 'Zero security incidents post-launch'],
+    tags: ['Java', 'Spring Boot', 'REST APIs', 'Hibernate', 'PostgreSQL', 'Swagger/OpenAPI'],
 
     overview:
-      'MI-Census is a government field data collection platform that replaced paper-based census collection. Field users enter data through a mobile-first jQuery/HTML5 frontend backed by a Spring Boot and Hibernate system, which I designed and built as the sole backend engineer.',
+      'MI-Census is a government field data collection platform that replaced paper-based census collection. I designed and built the backend and the REST APIs consumed by its Android field data-collection app, which serves 50,000+ users, and built the companion web application used to validate submitted census data and track collection progress.',
     challenge:
-      'Census data was collected on paper, so submissions took days to reach the system. The replacement had to support thousands of field users entering data at the same time, secure every record in transit between mobile devices and the server, and keep performing as record volume grew.',
+      'Census data was collected on paper, so submissions took days to reach the system. The replacement had to serve a large field workforce through a mobile app, secure every record in transit between devices and the server, keep performing as record volume grew, and provide a way to validate submitted data and track collection progress.',
     contribution: [
-      'Designed and built the full system end to end as the sole backend engineer',
-      'Architected the REST API layer from scratch',
-      'Built the Spring Boot + Hibernate backend and the mobile-first jQuery/HTML5 frontend',
-      'Support the live platform in production',
+      'Designed and built the backend and REST APIs consumed by the field data-collection app',
+      'Documented the APIs with Swagger/OpenAPI',
+      'Built the companion web application for data validation and progress tracking',
+      'Deployed on Apache Tomcat with Apache HTTP Server on Linux',
     ],
     implementation: [
       {
-        label: 'Sole backend engineer',
-        detail: 'Owned the backend from design to production: Spring Boot application layer, Hibernate persistence and the API contract used by the mobile frontend.',
+        label: 'Backend and REST APIs',
+        detail: 'Spring Boot backend and REST APIs consumed by the Android field data-collection app, serving 50,000+ users.',
       },
       {
-        label: 'Secure backend APIs',
-        detail: 'A REST API layer designed from scratch that supports thousands of field users entering data concurrently with no performance degradation.',
+        label: 'Swagger/OpenAPI documentation',
+        detail: 'The REST APIs are documented with Swagger/OpenAPI.',
+      },
+      {
+        label: 'Companion web application',
+        detail: 'Built with Spring Boot, Spring Security, Hibernate, PostgreSQL, Thymeleaf and JavaScript, used to validate submitted census data and track collection progress.',
       },
       {
         label: 'AES encryption',
@@ -58,24 +62,28 @@ export const projects: Project[] = [
         detail: 'Fetch strategies optimized to keep queries efficient as data grew.',
       },
       {
-        label: 'Production application support',
-        detail: 'As the only backend engineer, I support the platform in production for its field users.',
+        label: 'Production deployment',
+        detail: 'Deployed on Apache Tomcat with Apache HTTP Server on Linux.',
       },
     ],
     architectureId: 'mi-census',
     stack: [
-      { label: 'Backend', items: ['Java', 'Spring Boot', 'REST APIs', 'Hibernate'] },
-      { label: 'Data', items: ['SQL database'] },
-      { label: 'Frontend', items: ['jQuery', 'HTML5'] },
+      { label: 'Backend', items: ['Java', 'Spring Boot', 'Spring Security', 'Hibernate', 'REST APIs', 'Swagger/OpenAPI'] },
+      { label: 'Data', items: ['PostgreSQL'] },
+      { label: 'Web app', items: ['Thymeleaf', 'JavaScript'] },
       { label: 'Security', items: ['AES encryption', 'SSL'] },
+      { label: 'Infrastructure', items: ['Apache Tomcat', 'Apache HTTP Server', 'Linux'] },
     ],
     outcomes: [
       'Submission turnaround cut from days to real time',
-      'Thousands of field users entering data concurrently with no performance degradation',
+      'Serving 50,000+ users through the field data-collection app',
       'Performance held as record volume grew, with no additional infrastructure',
       'Zero security incidents post-launch',
     ],
-    linksNote: 'Client system built for a government organisation. Its source code and deployment are not public.',
+    links: [
+      { label: 'wrcensus.mowr.gov.in', href: 'https://wrcensus.mowr.gov.in/', kind: 'demo' },
+      { label: 'Android app on Google Play', href: 'https://play.google.com/store/apps/details?id=in.gov.seventhcensusmi', kind: 'demo' },
+    ],
   },
   {
     id: 'itms',
@@ -90,15 +98,15 @@ export const projects: Project[] = [
     icon: Container,
     summary:
       "Spring microservices on OracleDB powering container terminal workflows for CONCOR, one of India's largest government rail freight operators.",
-    cardHighlights: ['Passed security review on first submission', '20% faster frontend load times', 'Zero-downtime go-live'],
+    cardHighlights: ['Page loads cut from 30s to 2–3s', 'Passed security review on first submission', 'Zero-downtime go-live'],
     tags: ['Java', 'Spring Boot', 'Microservices', 'Spring Security', 'OracleDB'],
 
     overview:
-      "ITMS (Integrated Terminal Management System) runs container terminal workflows for CONCOR, one of India's largest government rail freight operators. I worked on its Spring microservices backend on OracleDB, its UI layer, its security and its production rollout.",
+      "ITMS (Integrated Terminal Management System) runs container terminal workflows for CONCOR, one of India's largest government rail freight operators. As part of a 15-engineer team, I worked on its Spring microservices backend on OracleDB, its UI layer, its security and its production rollout.",
     challenge:
       "Terminal operations run on the platform every day, so processing bottlenecks turned directly into operational delays. The system also had to pass CONCOR's production security review and go live without downtime.",
     contribution: [
-      'Built the Spring Microservices backend on OracleDB',
+      'Built the Spring Microservices backend on OracleDB as part of a 15-engineer team',
       'Implemented Spring Security with SSL/TLS and strong authentication',
       'Refactored the UI layer with jQuery, TypeScript and Thymeleaf',
       'Owned end-to-end production deployment: environment configuration, stakeholder coordination and go-live',
@@ -110,7 +118,7 @@ export const projects: Project[] = [
       },
       {
         label: 'Microservices architecture',
-        detail: 'Built as Spring microservices on OracleDB.',
+        detail: 'Built as Spring microservices on OracleDB, as part of a 15-engineer team.',
       },
       {
         label: 'Security implementation',
@@ -126,7 +134,7 @@ export const projects: Project[] = [
       },
       {
         label: 'Frontend performance',
-        detail: 'Refactored the UI layer with jQuery, TypeScript and Thymeleaf, cutting load times on the live platform by 20%.',
+        detail: 'Refactored the UI layer with jQuery, TypeScript and Thymeleaf, cutting page load times on the live platform from 30 seconds to 2–3 seconds.',
       },
     ],
     architectureId: 'itms',
@@ -138,7 +146,7 @@ export const projects: Project[] = [
     ],
     outcomes: [
       "Passed CONCOR's production security review on first submission",
-      'Frontend load times reduced by 20% on the live platform, improving operator throughput',
+      'Page load times cut from 30 seconds to 2–3 seconds on the live platform, improving operator throughput',
       'Processing bottlenecks removed, reducing delays in daily terminal operations',
       'Zero-downtime go-live',
     ],
@@ -158,7 +166,7 @@ export const projects: Project[] = [
     summary:
       'A ticket-service REST API running as a Docker Compose stack with PostgreSQL and Redis caching. Built in the open and actively in development.',
     cardHighlights: ['Redis-cached ticket reads', 'Flyway-owned schema', 'Health-checked Compose stack'],
-    tags: ['Java 21', 'Spring Boot 4', 'PostgreSQL', 'Redis', 'Flyway', 'Docker Compose'],
+    tags: ['Java 21', 'Spring Boot 4', 'Spring Data JPA', 'PostgreSQL 16', 'Redis', 'Flyway', 'Docker Compose'],
 
     overview:
       'SmartDesk is my open-source helpdesk platform. Its ticket service exposes a REST API to create, list, fetch and update the status of tickets, and runs as a Docker Compose stack with PostgreSQL 16 and Redis.',
@@ -173,7 +181,7 @@ export const projects: Project[] = [
     implementation: [
       {
         label: 'REST API architecture',
-        detail: 'Ticket endpoints (create, list, get, status update) with record DTOs, Bean Validation and RFC 9457 ProblemDetail error responses.',
+        detail: 'Ticket-service endpoints (create, list, get, status update) on Spring Data JPA, with record DTOs, Bean Validation and RFC 9457 ProblemDetail error responses.',
       },
       {
         label: 'Redis caching',

@@ -1,13 +1,13 @@
-import { Briefcase, TrendingUp, UserRoundCheck, Users } from 'lucide-react'
+import { Briefcase, Server, TrendingUp, Users } from 'lucide-react'
 import type { StatHighlight } from '@/types'
 
-// Source: public/resume.pdf. Keep every claim here traceable to the résumé.
+// Source: public/resume.pdf (Dec 2026). Keep every claim here traceable to the résumé.
 
 export const aboutIntro: string[] = [
-  'I am Shiv Pratap, a Java Full Stack Engineer with 4+ years of experience building production-grade enterprise applications.',
-  'I specialize in Java, Spring Boot, REST APIs, microservices, database optimization and secure backend development.',
-  "I have worked on government and enterprise platforms, including MI-Census and CONCOR's Integrated Terminal Management System.",
-  'I enjoy designing reliable backend systems, solving performance problems and taking ownership of applications from architecture to production deployment.',
+  "I am Shiv Pratap, a Full Stack Engineer with 4+ years building production Java / Spring Boot systems for government clients, including CONCOR, one of India's largest rail-freight operators.",
+  'I built and owned the backend of MI-Census, a government census platform serving 50,000+ users, and was promoted from Junior to Software Engineer in 19 months.',
+  'My strengths are REST API design, Hibernate/JPA, SQL performance tuning and security hardening, and I have owned delivery end to end, through production deployment and zero-downtime go-live.',
+  "I'm currently building SmartDesk, an open-source Spring Boot project with Docker Compose, PostgreSQL and Redis caching.",
 ]
 
 export const aboutHighlights: StatHighlight[] = [
@@ -20,16 +20,16 @@ export const aboutHighlights: StatHighlight[] = [
   },
   {
     icon: Users,
-    value: '1000s',
-    label: 'Field users supported',
-    description: 'MI-Census handles thousands of field users entering data concurrently.',
+    value: '50,000+',
+    label: 'Users served by MI-Census',
+    description: 'The census platform whose backend and REST APIs I built.',
     tone: 'purple',
   },
   {
-    icon: UserRoundCheck,
-    value: 'Sole',
-    label: 'Backend engineer on MI-Census',
-    description: 'Designed and built the full system, replacing paper-based census collection.',
+    icon: Server,
+    value: 'Owned',
+    label: 'MI-Census backend',
+    description: 'Designed and built the backend and REST APIs, replacing paper-based census collection.',
     tone: 'blue',
   },
   {

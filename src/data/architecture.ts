@@ -12,30 +12,36 @@ import {
 import { JavaMark } from '@/components/icons/JavaMark'
 import type { ArchitectureCase } from '@/types'
 
-// Source: public/resume.pdf. Highlights = built and running; roadmap = planned only.
+// Source: public/resume.pdf (Dec 2026). Highlights = built and running; roadmap = planned only.
 
 export const architectureCases: ArchitectureCase[] = [
   {
     id: 'mi-census',
     name: 'MI-Census',
     context: 'Government field data collection platform',
-    role: 'Sole backend engineer',
+    role: 'Backend owner',
     period: 'Mar 2024 – Present',
     organisation: 'Velocis System Pvt. Ltd.',
     status: { label: 'In production', kind: 'production' },
     summary:
-      'A Spring Boot and Hibernate system with a mobile-first frontend that replaced paper-based census collection. I designed and built the full system.',
+      'Backend and Swagger-documented REST APIs consumed by the field data-collection Android app, serving 50,000+ users and replacing paper-based census collection.',
     flow: [
       {
-        node: { id: 'field-users', label: 'Field Users', detail: 'Mobile-first jQuery / HTML5', icon: Smartphone },
+        node: { id: 'field-users', label: 'Field App', detail: 'Android · 50,000+ users', icon: Smartphone },
         linkLabel: 'AES + SSL',
       },
-      { node: { id: 'rest-api', label: 'Secure REST APIs', detail: 'Designed from scratch', icon: ShieldCheck } },
-      { node: { id: 'spring-boot', label: 'Spring Boot', detail: 'Application layer', icon: Leaf } },
+      { node: { id: 'rest-api', label: 'Secure REST APIs', detail: 'Swagger / OpenAPI', icon: ShieldCheck } },
+      { node: { id: 'spring-boot', label: 'Spring Boot', detail: 'Tomcat on Linux', icon: Leaf } },
       { node: { id: 'hibernate', label: 'Hibernate', detail: 'Tuned fetch strategies', icon: Layers } },
       { node: { id: 'database', label: 'Database', detail: 'Indexed for growth', icon: Database } },
     ],
     highlights: [
+      {
+        id: 'swagger',
+        label: 'Swagger/OpenAPI',
+        detail: 'The REST APIs consumed by the field data-collection app are documented with Swagger/OpenAPI.',
+        nodes: ['field-users', 'rest-api'],
+      },
       {
         id: 'aes',
         label: 'AES encryption',
@@ -60,10 +66,16 @@ export const architectureCases: ArchitectureCase[] = [
         detail: 'Fetch strategies optimized to keep queries efficient as data grew.',
         nodes: ['hibernate'],
       },
+      {
+        id: 'deployment',
+        label: 'Tomcat + Apache on Linux',
+        detail: 'Deployed on Apache Tomcat with Apache HTTP Server on Linux.',
+        nodes: ['spring-boot'],
+      },
     ],
     outcomes: [
       'Submission turnaround cut from days to real time',
-      'Thousands of field users entering data concurrently with no performance degradation',
+      'Serving 50,000+ users through the field data-collection app',
       'Zero security incidents post-launch',
     ],
   },
@@ -76,7 +88,7 @@ export const architectureCases: ArchitectureCase[] = [
     organisation: 'Velocis System Pvt. Ltd.',
     status: { label: 'In production', kind: 'production' },
     summary:
-      "Spring microservices on OracleDB powering container terminal workflows for CONCOR, one of India's largest government rail freight operators.",
+      "Spring microservices on OracleDB, built as part of a 15-engineer team, powering container terminal workflows for CONCOR, one of India's largest government rail freight operators.",
     flow: [
       { node: { id: 'microservices', label: 'Spring Microservices', detail: 'Backend services', icon: Boxes } },
       { node: { id: 'oracle', label: 'OracleDB', detail: 'System of record', icon: Database } },
@@ -109,7 +121,7 @@ export const architectureCases: ArchitectureCase[] = [
       },
     ],
     outcomes: [
-      'Frontend load times reduced by 20% on the live platform (jQuery, TypeScript, Thymeleaf refactor)',
+      'Page load times cut from 30 seconds to 2–3 seconds on the live platform (jQuery, TypeScript, Thymeleaf refactor)',
       "Passed CONCOR's production security review on first submission",
       'Zero-downtime go-live',
     ],

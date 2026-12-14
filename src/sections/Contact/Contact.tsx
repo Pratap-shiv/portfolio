@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Mail, MapPin } from 'lucide-react'
+import { CalendarClock, Languages, Mail, MapPin } from 'lucide-react'
 import { Section } from '@/components/layout'
 import { Button, GradientText, SectionHeading } from '@/components/ui'
 import { contactContent, contactMethods } from '@/data/contact'
@@ -12,7 +12,7 @@ import { SocialLinks } from './SocialLinks'
 export function Contact() {
   const ref = useRef<HTMLElement>(null)
   useScrollReveal(ref)
-  const { title, titleHighlight, description, location, openTo } = contactContent
+  const { title, titleHighlight, description, location, openTo, languages, noticePeriod } = contactContent
 
   return (
     <Section id="contact" ref={ref} className="overflow-hidden">
@@ -51,6 +51,18 @@ export function Contact() {
                 ))}
               </ul>
             </div>
+            <dl className="mt-1 flex flex-wrap gap-x-6 gap-y-2">
+              <div className="flex items-center gap-2">
+                <Languages aria-hidden className="size-4 text-electric-400" />
+                <dt className="text-subtle">Languages</dt>
+                <dd className="text-ink">{languages.join(', ')}</dd>
+              </div>
+              <div className="flex items-center gap-2">
+                <CalendarClock aria-hidden className="size-4 text-electric-400" />
+                <dt className="text-subtle">Notice period</dt>
+                <dd className="text-ink">{noticePeriod}</dd>
+              </div>
+            </dl>
           </div>
 
           <div data-reveal className="flex flex-wrap items-center gap-5">

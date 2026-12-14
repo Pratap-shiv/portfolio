@@ -19,9 +19,11 @@ export const contactContent = {
   titleHighlight: 'Great Together.',
   description:
     "I'm always interested in discussing backend engineering, scalable systems, Java development and exciting technical opportunities.",
-  location: 'Ghaziabad, UP, India',
+  location: profile.location,
   /** From the résumé header */
-  openTo: ['NCR', 'Bangalore', 'Pune', 'Hyderabad', 'Remote'],
+  openTo: ['Bangalore', 'Pune', 'Hyderabad', 'Remote'],
+  languages: ['English', 'Hindi'],
+  noticePeriod: '1 month',
 }
 
 export const contactMethods: ContactMethod[] = [

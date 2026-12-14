@@ -1,17 +1,19 @@
 import type { SocialLink } from '@/types'
 
-// Contact details taken from public/resume.pdf.
+// Contact details taken from public/resume.pdf (Dec 2026). The phone number is intentionally not published.
 export const profile = {
   name: 'Shiv Pratap',
   initials: 'SP',
   role: 'Java Full Stack Engineer',
   yearsOfExperience: 4,
-  location: 'Ghaziabad / NCR, India',
+  location: 'Noida, India',
   email: 'shivpratapnbd@gmail.com',
   /** Served from /public. */
   resumeUrl: '/resume.pdf',
   /** File name used when the résumé is downloaded. */
   resumeFileName: 'Shiv-Pratap-Resume.pdf',
+  /** Portfolio URL from the résumé header */
+  portfolioUrl: 'https://pratap-shiv.github.io/portfolio/',
   socials: [
     { platform: 'github', label: 'GitHub', href: 'https://github.com/Pratap-shiv' },
     { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/shiv-pratap-developer' },
