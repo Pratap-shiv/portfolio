@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m} from 'framer-motion'
 import { useLenis } from 'lenis/react'
 import { FileText, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/cn'
@@ -91,7 +91,7 @@ export function Navbar() {
                     )}
                   >
                     {isActive && (
-                      <motion.span
+                      <m.span
                         layoutId="nav-active-pill"
                         className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-white/[0.06]"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
@@ -134,7 +134,7 @@ export function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <>
-            <motion.div
+            <m.div
               key="backdrop"
               aria-hidden
               onClick={() => setMenuOpen(false)}
@@ -144,7 +144,7 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             />
-            <motion.div
+            <m.div
               key="panel"
               id="mobile-menu"
               className="glass-strong absolute inset-x-5 top-full mt-1 origin-top rounded-3xl p-3 sm:inset-x-6 lg:hidden"
@@ -155,7 +155,7 @@ export function Navbar() {
             >
               <ul className="flex flex-col">
                 {navItems.map((item, i) => (
-                  <motion.li
+                  <m.li
                     key={item.id}
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -171,9 +171,9 @@ export function Navbar() {
                       )}
                     >
                       {item.label}
-                      <span className="font-mono text-xs text-subtle">0{i + 1}</span>
+                      <span aria-hidden className="font-mono text-xs text-subtle">0{i + 1}</span>
                     </a>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
               <div className="mt-2 border-t border-white/5 p-2 pt-3">
@@ -181,7 +181,7 @@ export function Navbar() {
                   Download Resume
                 </Button>
               </div>
-            </motion.div>
+            </m.div>
           </>
         )}
       </AnimatePresence>

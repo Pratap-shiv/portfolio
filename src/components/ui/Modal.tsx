@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m} from 'framer-motion'
 import { useLenis } from 'lenis/react'
 import { cn } from '@/lib/cn'
 
@@ -78,7 +78,7 @@ function ModalDialog({ onClose, labelledBy, children, className }: Omit<ModalPro
         'bg-transparent p-0 text-ink backdrop:bg-transparent',
       )}
     >
-      <motion.div
+      <m.div
         aria-hidden
         className="fixed inset-0 bg-navy-950/80 backdrop-blur-md"
         initial={{ opacity: 0 }}
@@ -92,7 +92,7 @@ function ModalDialog({ onClose, labelledBy, children, className }: Omit<ModalPro
           if (e.target === e.currentTarget) onClose()
         }}
       >
-        <motion.div
+        <m.div
           className={cn('relative w-full', className)}
           initial={{ opacity: 0, y: 32, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -100,7 +100,7 @@ function ModalDialog({ onClose, labelledBy, children, className }: Omit<ModalPro
           transition={{ duration: 0.45, ease }}
         >
           {children}
-        </motion.div>
+        </m.div>
       </div>
     </dialog>
   )

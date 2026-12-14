@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent, type ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { m} from 'framer-motion'
 import { cn } from '@/lib/cn'
 
 export type TabItem = { id: string; label: string; hint?: string }
@@ -70,7 +70,7 @@ export function Tabs({ items, value, onChange, label, idPrefix, children, classN
               )}
             >
               {selected && (
-                <motion.span
+                <m.span
                   layoutId={`${idPrefix}-pill`}
                   className="absolute inset-0 -z-10 rounded-xl border border-white/10 bg-linear-to-br from-electric-500/20 to-plasma-500/20"
                   transition={{ type: 'spring', stiffness: 380, damping: 34 }}

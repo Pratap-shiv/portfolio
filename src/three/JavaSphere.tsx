@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { AdditiveBlending, Color, MathUtils, type Group, type ShaderMaterial } from 'three'
+import { AdditiveBlending, Color, IcosahedronGeometry, MathUtils, type Group, type ShaderMaterial } from 'three'
 import { gsap } from '@/lib/gsap'
 import { pinElement } from './projection'
 import { radialTexture } from './textures'
@@ -71,6 +71,10 @@ export function JavaSphere({ pointer, reduced, glyph, cameraDistance }: Props) {
     }),
     [],
   )
+
+  // One geometry shared by the wireframe shell and its glowing nodes.
+  const shellGeometry = useMemo(() => new IcosahedronGeometry(1.32, 1), [])
+  useEffect(() => () => shellGeometry.dispose(), [shellGeometry])
 
   const halo = useMemo(
     () => radialTexture('halo', [[0, 'rgba(255,255,255,0.9)'], [0.3, 'rgba(255,255,255,0.25)'], [1, 'rgba(255,255,255,0)']], 256),
@@ -159,12 +163,10 @@ export function JavaSphere({ pointer, reduced, glyph, cameraDistance }: Props) {
 
         {/* Wireframe shell with glowing nodes: a nod to connected services */}
         <group ref={shell}>
-          <mesh>
-            <icosahedronGeometry args={[1.32, 1]} />
+          <mesh geometry={shellGeometry}>
             <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.22} depthWrite={false} toneMapped={false} />
           </mesh>
-          <points>
-            <icosahedronGeometry args={[1.32, 1]} />
+          <points geometry={shellGeometry}>
             <pointsMaterial color="#7dd3fc" size={0.06} sizeAttenuation transparent opacity={0.9} depthWrite={false} toneMapped={false} />
           </points>
         </group>

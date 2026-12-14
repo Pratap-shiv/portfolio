@@ -1,7 +1,9 @@
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-// Register plugins once; import gsap from here everywhere else.
-gsap.registerPlugin(ScrollTrigger)
-
-export { gsap, ScrollTrigger }
+/*
+ * GSAP core only: the hero entrance and the 3D tweens need nothing else, so
+ * this stays small in the startup bundle. Scroll-linked code imports
+ * '@/lib/scrollTrigger' instead, which registers the plugin and ships with
+ * the lazily loaded sections.
+ */
+export { gsap }

@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { Float } from '@react-three/drei'
+import { Float, PerformanceMonitor } from '@react-three/drei'
 import { JavaMark } from '@/components/icons/JavaMark'
 import { orbitingTech } from '@/data/techStack'
 import { FloatingIconCards, FloatingIcons } from './FloatingIcons'
@@ -24,6 +24,12 @@ type Props = SceneQuality & {
 export default function JavaScene({ active, compact, reduced }: Props) {
   const cameraDistance = compact ? 8.4 : 7.6
 
+  // Full resolution by default; drops to 1x only if this device cannot hold
+  // the frame rate, and returns when it recovers. Desktop quality is untouched
+  // on capable hardware.
+  const maxDpr = compact ? 1.5 : 1.75
+  const [dpr, setDpr] = useState(maxDpr)
+
   // Pointer position over the whole window, so the scene reacts even
   // when the cursor is over the hero text rather than the canvas.
   const pointer = useRef({ x: 0, y: 0 })
@@ -31,24 +37,27 @@ export default function JavaScene({ active, compact, reduced }: Props) {
   const cards = useRef<Array<HTMLDivElement | null>>([])
 
   useEffect(() => {
-    if (reduced) return
+    // No pointer tracking while the scene is static or off-screen.
+    if (reduced || !active) return
     const onMove = (e: PointerEvent) => {
       pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1
       pointer.current.y = -((e.clientY / window.innerHeight) * 2 - 1)
     }
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => window.removeEventListener('pointermove', onMove)
-  }, [reduced])
+  }, [reduced, active])
 
   return (
     <div className="absolute inset-0">
       <Canvas
-        dpr={[1, compact ? 1.5 : 1.75]}
+        dpr={[1, dpr]}
         camera={{ position: [0, 0, cameraDistance], fov: 40 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        gl={{ antialias: true, alpha: true, stencil: false, powerPreference: 'high-performance' }}
         frameloop={!active ? 'never' : reduced ? 'demand' : 'always'}
         style={{ touchAction: 'pan-y' }}
       >
+        <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(maxDpr)} flipflops={3} onFallback={() => setDpr(1)} />
+
         <ParticleBackground count={compact ? 320 : 800} pointer={pointer} reduced={reduced} />
 
         <Float speed={reduced ? 0 : 1.4} rotationIntensity={0.15} floatIntensity={0.5} floatingRange={[-0.08, 0.08]}>

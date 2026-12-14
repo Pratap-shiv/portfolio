@@ -2,12 +2,30 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { ReactLenis, useLenis, type LenisRef } from 'lenis/react'
 import { useReducedMotion } from 'framer-motion'
 import 'lenis/dist/lenis.css'
-import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { gsap } from '@/lib/gsap'
 import { scrollToId } from '@/lib/scroll'
 
-/** Keeps GSAP ScrollTrigger in step with Lenis' smoothed scroll position. */
+/**
+ * Keeps GSAP ScrollTrigger in step with Lenis' smoothed scroll position.
+ * ScrollTrigger is loaded on demand (it ships with the sections), so it is
+ * not part of the startup bundle.
+ */
 function ScrollTriggerSync() {
-  useLenis(ScrollTrigger.update)
+  const lenis = useLenis()
+
+  useEffect(() => {
+    if (!lenis) return
+    let off: (() => void) | undefined
+    let cancelled = false
+    void import('@/lib/scrollTrigger').then(({ ScrollTrigger }) => {
+      if (!cancelled) off = lenis.on('scroll', ScrollTrigger.update)
+    })
+    return () => {
+      cancelled = true
+      off?.()
+    }
+  }, [lenis])
+
   return null
 }
 

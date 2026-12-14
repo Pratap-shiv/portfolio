@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/cn'
-import { gsap } from '@/lib/gsap'
+import { gsap } from '@/lib/scrollTrigger'
 import { Section } from '@/components/layout'
 import { GradientText, SectionHeading } from '@/components/ui'
 import { sectionEyebrow } from '@/data/navigation'

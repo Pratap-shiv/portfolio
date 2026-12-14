@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m} from 'framer-motion'
 import { cn } from '@/lib/cn'
 
 export type FilterOption = { value: string; label: string; count?: number }
@@ -32,7 +32,7 @@ export function FilterGroup({ options, value, onChange, label, id, className }: 
             )}
           >
             {active && (
-              <motion.span
+              <m.span
                 layoutId={`${id}-active`}
                 className="absolute inset-0 -z-10 rounded-full bg-linear-to-r from-electric-500/25 to-plasma-500/25"
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}

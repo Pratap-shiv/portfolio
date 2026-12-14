@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m} from 'framer-motion'
 import { cn } from '@/lib/cn'
 import { Section } from '@/components/layout'
 import { FilterGroup, GradientText, SectionHeading, type FilterOption } from '@/components/ui'
@@ -58,10 +58,10 @@ export function Skills() {
 
         <div data-reveal>
           {/* Columns, not a grid: each card is as tall as its skills, with no empty space */}
-          <motion.ul layout className={cn(!single && 'gap-5 md:columns-2 lg:columns-3')}>
+          <m.ul layout className={cn(!single && 'gap-5 md:columns-2 lg:columns-3')}>
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((category) => (
-                <motion.li
+                <m.li
                   key={category.id}
                   layout
                   initial={{ opacity: 0, scale: 0.97 }}
@@ -71,10 +71,10 @@ export function Skills() {
                   className="mb-5 break-inside-avoid"
                 >
                   <SkillCategoryCard category={category} expanded={single} />
-                </motion.li>
+                </m.li>
               ))}
             </AnimatePresence>
-          </motion.ul>
+          </m.ul>
         </div>
       </div>
     </Section>

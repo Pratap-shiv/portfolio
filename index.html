@@ -2,24 +2,71 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050816" />
     <title>Shiv Pratap — Java Full Stack Engineer</title>
     <meta
       name="description"
-      content="Shiv Pratap — Java Full Stack Engineer with 4+ years building scalable enterprise applications with Java, Spring Boot and React."
+      content="Shiv Pratap, Java Full Stack Engineer with 4+ years building secure, scalable backend systems with Java, Spring Boot, Hibernate and microservices for government clients."
     />
+    <meta name="author" content="Shiv Pratap" />
+    <meta name="theme-color" content="#050816" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Body font, discovered before the CSS so text renders in Inter on first paint -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+    />
+
+    <!-- Open Graph / social cards. Canonical, og:url and og:image come from vite.config.ts (VITE_SITE_URL). -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shiv Pratap" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="Shiv Pratap — Java Full Stack Engineer" />
     <meta
       property="og:description"
-      content="Java Full Stack Engineer with 4+ years building scalable enterprise applications."
+      content="Java Full Stack Engineer with 4+ years building secure, scalable backend systems with Java, Spring Boot and microservices."
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shiv Pratap — Java Full Stack Engineer" />
+    <meta
+      name="twitter:description"
+      content="Java Full Stack Engineer with 4+ years building secure, scalable backend systems with Java, Spring Boot and microservices."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shiv Pratap",
+        "jobTitle": "Java Full Stack Engineer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Noida", "addressCountry": "IN" },
+        "knowsAbout": ["Java", "Spring Boot", "Hibernate", "Microservices", "REST API Design", "PostgreSQL", "Redis"],
+        "sameAs": ["https://github.com/Pratap-shiv", "https://www.linkedin.com/in/shiv-pratap-developer"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; color: #e6e9f5; background: #050816">
+        <h1>Shiv Pratap — Java Full Stack Engineer</h1>
+        <p>
+          Java Full Stack Engineer with 4+ years building secure, scalable backend systems with Java, Spring Boot,
+          Hibernate and microservices. Based in Noida, India.
+        </p>
+        <p>
+          <a href="/resume.pdf" style="color: #7dd3fc">Download résumé (PDF)</a> ·
+          <a href="https://github.com/Pratap-shiv" style="color: #7dd3fc">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/shiv-pratap-developer" style="color: #7dd3fc">LinkedIn</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

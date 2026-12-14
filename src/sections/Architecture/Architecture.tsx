@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m} from 'framer-motion'
 import { Section } from '@/components/layout'
 import { GradientText, SectionHeading, Tabs } from '@/components/ui'
 import { architectureCases } from '@/data/architecture'
@@ -49,7 +49,7 @@ export function Architecture() {
         <div data-reveal>
           <Tabs items={tabItems} value={activeId} onChange={setActiveId} label="Architecture case studies" idPrefix="arch">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={current.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -57,7 +57,7 @@ export function Architecture() {
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               >
                 <ArchitectureCaseView data={current} />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </Tabs>
         </div>

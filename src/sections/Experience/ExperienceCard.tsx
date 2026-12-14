@@ -1,8 +1,8 @@
 import { useId, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { Briefcase, ChevronDown, MapPin } from 'lucide-react'
 import { cn } from '@/lib/cn'
-import { ScrollTrigger } from '@/lib/gsap'
+import { ScrollTrigger } from '@/lib/scrollTrigger'
 import { Badge, GlassCard } from '@/components/ui'
 import type { ExperienceRole } from '@/types'
 import { AchievementCard } from './AchievementCard'
@@ -75,7 +75,7 @@ export function ExperienceCard({ role }: { role: ExperienceRole }) {
         <div id={listId}>
           <AnimatePresence initial={false}>
             {expanded && (
-              <motion.ul
+              <m.ul
                 key="rest"
                 className="flex flex-col gap-2.5 overflow-hidden"
                 initial={{ height: 0, opacity: 0 }}
@@ -86,7 +86,7 @@ export function ExperienceCard({ role }: { role: ExperienceRole }) {
                 onAnimationComplete={() => ScrollTrigger.refresh()}
               >
                 {rest.map(item)}
-              </motion.ul>
+              </m.ul>
             )}
           </AnimatePresence>
         </div>

@@ -2,7 +2,7 @@ import { Fragment, useLayoutEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { ArrowRight, TrendingUp } from 'lucide-react'
 import { cn } from '@/lib/cn'
-import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { gsap, ScrollTrigger } from '@/lib/scrollTrigger'
 import type { CareerMilestone, ExperienceRole } from '@/types'
 import { ExperienceCard } from './ExperienceCard'
 
