@@ -12,7 +12,7 @@ import { Button } from '@/components/ui'
 import { Container } from './Container'
 import { Logo } from './Logo'
 
-const sectionIds = [HOME_ID, ...navItems.map((item) => item.id)]
+const sectionIds = navItems.map((item) => item.id)
 
 export function Navbar() {
   const scrolled = useScrolled(16)
@@ -37,9 +37,9 @@ export function Navbar() {
     }
   }, [menuOpen, lenis])
 
-  // Close the mobile menu if the window grows to desktop width.
+  // Close the mobile menu if the window grows to desktop width (lg).
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)')
+    const mq = window.matchMedia('(min-width: 1024px)')
     const onChange = () => mq.matches && setMenuOpen(false)
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
@@ -75,7 +75,7 @@ export function Navbar() {
           </a>
 
           {/* Desktop links */}
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => {
               const isActive = active === item.id
               return (
@@ -113,7 +113,7 @@ export function Navbar() {
               leftIcon={<FileText />}
               className="hidden sm:inline-flex"
             >
-              Résumé
+              Download Resume
             </Button>
 
             <button
@@ -122,7 +122,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-white/5 md:hidden"
+              className="flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-white/5 lg:hidden"
             >
               {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -138,7 +138,7 @@ export function Navbar() {
               key="backdrop"
               aria-hidden
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 -z-10 bg-navy-950/70 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 -z-10 bg-navy-950/70 backdrop-blur-sm lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -147,7 +147,7 @@ export function Navbar() {
             <motion.div
               key="panel"
               id="mobile-menu"
-              className="glass-strong absolute inset-x-5 top-full mt-1 origin-top rounded-3xl p-3 sm:inset-x-6 md:hidden"
+              className="glass-strong absolute inset-x-5 top-full mt-1 origin-top rounded-3xl p-3 sm:inset-x-6 lg:hidden"
               initial={{ opacity: 0, y: -8, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.97 }}
@@ -178,7 +178,7 @@ export function Navbar() {
               </ul>
               <div className="mt-2 border-t border-white/5 p-2 pt-3">
                 <Button href={profile.resumeUrl} target="_blank" rel="noreferrer" leftIcon={<FileText />} className="w-full">
-                  Download résumé
+                  Download Resume
                 </Button>
               </div>
             </motion.div>

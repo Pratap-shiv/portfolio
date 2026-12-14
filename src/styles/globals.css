@@ -42,6 +42,14 @@
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-orbit-in: orbit-in 0.9s var(--ease-out-expo) both;
+
+  @keyframes orbit-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.9);
+    }
+  }
 }
 
 @layer base {

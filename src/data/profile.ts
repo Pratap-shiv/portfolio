@@ -6,6 +6,7 @@ export const profile = {
   initials: 'SP',
   role: 'Java Full Stack Engineer',
   yearsOfExperience: 4,
+  location: 'Ghaziabad / NCR, India',
   email: 'your.email@example.com',
   /** Put the PDF in /public and point to it here, e.g. '/Shiv-Pratap-Resume.pdf' */
   resumeUrl: '/resume.pdf',

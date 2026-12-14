@@ -1,0 +1,80 @@
+import { useEffect, useRef } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { Float } from '@react-three/drei'
+import { Coffee } from 'lucide-react'
+import { orbitingTech } from '@/data/techStack'
+import { FloatingIconCards, FloatingIcons } from './FloatingIcons'
+import { JavaSphere } from './JavaSphere'
+import { ParticleBackground } from './ParticleBackground'
+import type { SceneQuality } from './types'
+
+type Props = SceneQuality & {
+  /** False while off-screen: rendering pauses completely. */
+  active: boolean
+}
+
+/**
+ * Hero 3D scene. Everything is procedural (no model or font downloads).
+ * Loaded lazily from the Hero so three.js stays out of the main bundle.
+ *
+ * Text (tech cards, centre glyph) is plain DOM layered over the canvas and
+ * positioned every frame from the 3D scene, so it stays crisp and accessible
+ * to styling without extra React roots.
+ */
+export default function JavaScene({ active, compact, reduced }: Props) {
+  const cameraDistance = compact ? 8.4 : 7.6
+
+  // Pointer position over the whole window, so the scene reacts even
+  // when the cursor is over the hero text rather than the canvas.
+  const pointer = useRef({ x: 0, y: 0 })
+  const glyph = useRef<HTMLDivElement>(null)
+  const cards = useRef<Array<HTMLDivElement | null>>([])
+
+  useEffect(() => {
+    if (reduced) return
+    const onMove = (e: PointerEvent) => {
+      pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1
+      pointer.current.y = -((e.clientY / window.innerHeight) * 2 - 1)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [reduced])
+
+  return (
+    <div className="absolute inset-0">
+      <Canvas
+        dpr={[1, compact ? 1.5 : 1.75]}
+        camera={{ position: [0, 0, cameraDistance], fov: 40 }}
+        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        frameloop={!active ? 'never' : reduced ? 'demand' : 'always'}
+        style={{ touchAction: 'pan-y' }}
+      >
+        <ParticleBackground count={compact ? 320 : 800} pointer={pointer} reduced={reduced} />
+
+        <Float speed={reduced ? 0 : 1.4} rotationIntensity={0.15} floatIntensity={0.5} floatingRange={[-0.08, 0.08]}>
+          <JavaSphere pointer={pointer} reduced={reduced} glyph={glyph} cameraDistance={cameraDistance} />
+        </Float>
+
+        <FloatingIcons
+          items={orbitingTech}
+          radius={compact ? 1.95 : 2.0}
+          pointer={pointer}
+          reduced={reduced}
+          cards={cards}
+          cameraDistance={cameraDistance}
+        />
+      </Canvas>
+
+      {/* DOM layer positioned by the scene */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-visible">
+        <div
+          ref={glyph}
+          className="absolute top-0 left-0 z-2 text-electric-300 opacity-0 drop-shadow-[0_0_14px_rgb(56_189_248/0.9)] will-change-transform"
+        >
+          <Coffee className={compact ? 'size-7' : 'size-9'} strokeWidth={1.6} />
+        </div>
+        <FloatingIconCards items={orbitingTech} cards={cards} compact={compact} />
+      </div>
+    </div>
+  )
+}

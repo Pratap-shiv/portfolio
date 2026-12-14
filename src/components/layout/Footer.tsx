@@ -21,7 +21,7 @@ export function Footer() {
           <div className="flex max-w-sm flex-col gap-4">
             <Logo />
             <p className="text-sm leading-relaxed text-muted">
-              {profile.role} with {profile.yearsOfExperience}+ years building scalable, reliable enterprise software.
+              {profile.role} with {profile.yearsOfExperience}+ years of experience building production-grade enterprise applications.
             </p>
           </div>
 
