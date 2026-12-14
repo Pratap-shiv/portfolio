@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "./utilities.css";
+
+/*
+ * Design tokens. Every value here becomes a Tailwind utility,
+ * e.g. --color-navy-950 → bg-navy-950, --shadow-glow-blue → shadow-glow-blue.
+ * `static` keeps all variables in :root so custom CSS can use them too.
+ */
+@theme static {
+  /* Typography */
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  /* Navy: backgrounds and surfaces */
+  --color-navy-950: #050816;
+  --color-navy-900: #0b1026;
+  --color-navy-800: #111836;
+  --color-navy-700: #1a2350;
+  --color-navy-600: #26306a;
+
+  /* Electric blue: primary */
+  --color-electric-300: #7dd3fc;
+  --color-electric-400: #38bdf8;
+  --color-electric-500: #3b82f6;
+  --color-electric-600: #2563eb;
+
+  /* Plasma purple: secondary */
+  --color-plasma-300: #c4b5fd;
+  --color-plasma-400: #a78bfa;
+  --color-plasma-500: #8b5cf6;
+  --color-plasma-600: #7c3aed;
+
+  /* Text */
+  --color-ink: #e6e9f5;
+  --color-muted: #94a3b8;
+  --color-subtle: #8391a7;
+
+  /* Shadows */
+  --shadow-glow-blue: 0 0 0 1px rgb(56 189 248 / 0.25), 0 8px 32px -4px rgb(59 130 246 / 0.45);
+  --shadow-glow-purple: 0 0 0 1px rgb(167 139 250 / 0.25), 0 8px 32px -4px rgb(139 92 246 / 0.45);
+  --shadow-glass: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 20px 40px -24px rgb(0 0 0 / 0.6);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-orbit-in: orbit-in 0.9s var(--ease-out-expo) both;
+
+  @keyframes orbit-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.9);
+    }
+  }
+
+  /* Data pulses travelling along architecture connectors */
+  --animate-flow-x: flow-x 2.4s linear infinite;
+  --animate-flow-y: flow-y 2.4s linear infinite;
+
+  @keyframes flow-x {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  @keyframes flow-y {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(100%); }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply min-h-screen min-w-[320px] bg-navy-950 font-sans text-ink;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgb(139 92 246 / 0.35);
+    color: #fff;
+  }
+
+  /* Lighter than every selected/active fill, so focus never looks like selection */
+  :focus-visible {
+    outline: 2px solid var(--color-electric-300);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

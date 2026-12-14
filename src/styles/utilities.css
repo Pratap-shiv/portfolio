@@ -1,0 +1,75 @@
+/* Reusable visual effects as Tailwind utilities (work with hover:, md:, etc.). */
+
+/* Glassmorphism panel */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Denser glass, for nav bars and overlays */
+@utility glass-strong {
+  background-color: rgb(11 16 38 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+/* Electric blue → purple gradient text */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-electric-300) 0%,
+    var(--color-electric-400) 35%,
+    var(--color-plasma-400) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Purple-led gradient text */
+@utility text-gradient-plasma {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-plasma-300) 0%,
+    var(--color-plasma-400) 45%,
+    var(--color-electric-400) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint blueprint grid backdrop */
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Soft blue/purple light pools for section backgrounds */
+@utility bg-aurora {
+  background-image:
+    radial-gradient(60% 50% at 20% 10%, rgb(59 130 246 / 0.18), transparent 70%),
+    radial-gradient(50% 40% at 85% 20%, rgb(139 92 246 / 0.16), transparent 70%);
+}
+
+/* Loading placeholder block: faint glass with a slow light sweep */
+@utility skeleton {
+  display: block;
+  background-color: rgb(255 255 255 / 0.03);
+  background-image: linear-gradient(100deg, transparent 30%, rgb(125 211 252 / 0.07) 50%, transparent 70%);
+  background-size: 200% 100%;
+  border: 1px solid rgb(255 255 255 / 0.05);
+  animation: skeleton-sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
