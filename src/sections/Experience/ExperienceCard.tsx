@@ -51,7 +51,7 @@ export function ExperienceCard({ role }: { role: ExperienceRole }) {
 
       {/* Project */}
       <div className="rounded-2xl border border-white/5 bg-navy-950/40 px-4 py-3">
-        <p className="font-mono text-[11px] tracking-[0.18em] text-subtle uppercase">Project</p>
+        <p className="font-mono text-xs tracking-[0.16em] text-subtle uppercase">Project</p>
         <p className="mt-1 text-sm text-ink">
           <span className={cn('font-semibold', blue ? 'text-electric-300' : 'text-plasma-300')}>{role.project.name}</span>
           {' — '}
@@ -97,7 +97,7 @@ export function ExperienceCard({ role }: { role: ExperienceRole }) {
             aria-controls={listId}
             onClick={() => setExpanded((v) => !v)}
             className={cn(
-              'mt-1 inline-flex min-h-10 items-center gap-1.5 self-start rounded-full border border-white/10 px-4 text-sm font-medium text-ink',
+              'mt-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-full border border-white/10 px-4 text-sm font-medium text-ink',
               'transition-colors hover:border-white/20 hover:bg-white/5 hover:text-white',
             )}
           >

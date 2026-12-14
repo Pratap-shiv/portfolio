@@ -52,7 +52,7 @@ function MilestoneEntry({ milestone }: { milestone: CareerMilestone }) {
       <div className="rounded-2xl bg-linear-to-r from-electric-400/50 via-plasma-400/50 to-plasma-400/10 p-px">
         <div className="flex flex-col gap-3 rounded-[calc(1rem-1px)] bg-navy-900/95 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1">
-            <p className="font-mono text-[11px] tracking-[0.18em] text-plasma-300 uppercase">
+            <p className="font-mono text-xs tracking-[0.16em] text-plasma-300 uppercase">
               Career milestone · <time dateTime={milestone.dateTime}>{milestone.date}</time>
             </p>
             <h3 className="text-lg font-semibold text-white">{milestone.title}</h3>

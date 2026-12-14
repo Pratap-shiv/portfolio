@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react'
-import { ArrowUpRight, Check, CircleCheck, CircleDashed, ExternalLink, Lock, X } from 'lucide-react'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { ArrowRight, ArrowUpRight, Check, CircleCheck, CircleDashed, ExternalLink, FileText, Lock, Mail, X } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Badge, Button, Modal } from '@/components/ui'
 import { GithubIcon } from '@/components/icons/BrandIcons'
 import { architectureCases } from '@/data/architecture'
+import { profile } from '@/data/profile'
 import { ArchitectureDiagram } from '@/sections/Architecture/ArchitectureDiagram'
 import type { Project } from '@/types'
 import { ProjectArt } from './ProjectArt'
@@ -13,14 +14,17 @@ import { projectThemes } from './projectTheme'
 type Props = {
   /** Project to show; null closes the dialog */
   project: Project | null
+  /** The case study offered at the end of this one */
+  next: Project | null
   onClose: () => void
+  onNavigate: (id: string) => void
 }
 
 /** Case-study dialog for one project. */
-export function ProjectDetails({ project, onClose }: Props) {
+export function ProjectDetails({ project, next, onClose, onNavigate }: Props) {
   return (
     <Modal open={!!project} onClose={onClose} labelledBy="project-details-title" className="max-w-5xl">
-      {project && <CaseStudy project={project} onClose={onClose} />}
+      {project && <CaseStudy key={project.id} project={project} next={next} onClose={onClose} onNavigate={onNavigate} />}
     </Modal>
   )
 }
@@ -37,8 +41,16 @@ function CaseSection({ index, title, children, className }: { index: number; tit
   )
 }
 
-function CaseStudy({ project, onClose }: { project: Project; onClose: () => void }) {
+type CaseStudyProps = Omit<Props, 'project'> & { project: Project }
+
+function CaseStudy({ project, next, onClose, onNavigate }: CaseStudyProps) {
   const theme = projectThemes[project.accent]
+  const articleRef = useRef<HTMLElement>(null)
+
+  // Switching to another case study starts it from the top.
+  useEffect(() => {
+    articleRef.current?.closest('dialog')?.scrollTo({ top: 0 })
+  }, [])
   const architecture = architectureCases.find((c) => c.id === project.architectureId)
 
   const bullets = (items: string[]) => (
@@ -53,7 +65,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
   )
 
   return (
-    <article className="glass-strong relative overflow-clip rounded-3xl">
+    <article ref={articleRef} className="glass-strong relative overflow-clip rounded-3xl">
       <span aria-hidden className={cn('absolute inset-x-0 top-0 z-10 h-px bg-linear-to-r', theme.line)} />
 
       {/* Close stays reachable while scrolling */}
@@ -192,6 +204,33 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
           )}
         </CaseSection>
       </div>
+
+      {/* What to do after reading: the next case study, or get in touch */}
+      <footer className="flex flex-col gap-6 border-t border-white/5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        {next ? (
+          <button
+            type="button"
+            onClick={() => onNavigate(next.id)}
+            className="group flex min-h-11 flex-col items-start rounded-xl text-left"
+          >
+            <span className="text-xs text-subtle">Next case study</span>
+            <span className="flex items-center gap-2 text-lg font-semibold text-white transition-colors group-hover:text-electric-300">
+              {next.name}
+              <ArrowRight aria-hidden className="size-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
+            </span>
+          </button>
+        ) : (
+          <span />
+        )}
+        <div className="flex flex-wrap gap-3">
+          <Button href={`mailto:${profile.email}`} leftIcon={<Mail aria-hidden />}>
+            Email me
+          </Button>
+          <Button href={profile.resumeUrl} download={profile.resumeFileName} variant="outline" leftIcon={<FileText aria-hidden />}>
+            Download Resume
+          </Button>
+        </div>
+      </footer>
     </article>
   )
 }

@@ -28,7 +28,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-linear-to-r from-electric-500 to-plasma-500 text-white shadow-glow-blue ' +
+    'bg-linear-to-r from-electric-600 to-plasma-600 text-white shadow-glow-blue ' +
     'hover:brightness-110 hover:shadow-glow-purple',
   outline:
     'glass text-ink hover:border-electric-400/50 hover:bg-white/[0.07] hover:text-white',

@@ -39,8 +39,8 @@ export function Hero() {
   }, [reduced])
 
   return (
-    <Section id={HOME_ID} className="flex min-h-svh items-center pt-28 pb-12 md:pt-32 md:pb-20">
-      <div ref={root} className="grid items-center gap-6 md:grid-cols-[1.05fr_1fr] md:gap-6 lg:gap-10">
+    <Section id={HOME_ID} className="flex items-center pt-28 pb-12 md:pt-32 md:pb-16 lg:min-h-svh lg:pb-20">
+      <div ref={root} className="grid w-full items-center gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         {/* Text column */}
         <div className="flex flex-col items-start gap-6">
           <Badge data-hero-item tone="blue" dot>
@@ -49,7 +49,7 @@ export function Hero() {
 
           <h1
             data-hero-item
-            className="text-4xl leading-[1.06] font-semibold text-white sm:text-5xl md:text-[2.75rem] lg:text-6xl xl:text-[4.25rem]"
+            className="text-4xl leading-[1.06] font-semibold text-white sm:text-5xl lg:text-6xl xl:text-[4.25rem]"
           >
             Building <GradientText>Scalable &amp; Secure</GradientText> Backend Systems.
           </h1>

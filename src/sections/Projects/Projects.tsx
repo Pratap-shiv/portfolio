@@ -15,7 +15,9 @@ export function Projects() {
   useScrollReveal(ref)
   const reduced = useReducedMotion()
   const [openId, setOpenId] = useState<string | null>(null)
-  const openProject = projects.find((p) => p.id === openId) ?? null
+  const openIndex = projects.findIndex((p) => p.id === openId)
+  const openProject = projects[openIndex] ?? null
+  const nextProject = openProject ? projects[(openIndex + 1) % projects.length] : null
 
   // Gentle parallax on each card's background pattern
   useLayoutEffect(() => {
@@ -61,7 +63,7 @@ export function Projects() {
         </ul>
       </div>
 
-      <ProjectDetails project={openProject} onClose={() => setOpenId(null)} />
+      <ProjectDetails project={openProject} next={nextProject} onClose={() => setOpenId(null)} onNavigate={setOpenId} />
     </Section>
   )
 }

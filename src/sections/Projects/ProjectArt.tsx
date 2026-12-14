@@ -1,22 +1,23 @@
+import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { architectureCases } from '@/data/architecture'
-import type { Project } from '@/types'
+import type { ArchNode, Project } from '@/types'
 import { projectThemes } from './projectTheme'
 
 type Props = {
   project: Project
   className?: string
-  /** Larger icon for the featured card and the case-study banner */
+  /** Featured card and case-study banner: the flow runs top to bottom on large screens */
   large?: boolean
 }
 
 /**
- * Decorative visual identity for a project: its own pattern and colour, the
- * project icon, and the real request flow from data/architecture.ts.
+ * Visual identity for a project: its own pattern and colour, with the project's
+ * real request flow (from data/architecture.ts) drawn as a miniature diagram.
+ * Decorative: the same flow is described in full inside the case study.
  */
 export function ProjectArt({ project, className, large = false }: Props) {
   const theme = projectThemes[project.accent]
-  const Icon = project.icon
   const flow = architectureCases.find((c) => c.id === project.architectureId)?.flow ?? []
 
   return (
@@ -29,28 +30,44 @@ export function ProjectArt({ project, className, large = false }: Props) {
       />
       <div className={cn('absolute inset-0 -z-10', theme.glow)} />
 
-      <div className="flex h-full flex-col items-center justify-center gap-5 p-6">
-        <div className="relative">
-          {/* rings */}
-          <span className="absolute inset-0 -m-4 rounded-[1.75rem] border border-white/10" />
-          <span className="absolute inset-0 -m-9 rounded-[2.25rem] border border-white/5" />
-          <span
-            className={cn(
-              'relative flex items-center justify-center border backdrop-blur-sm transition-transform duration-500 ease-out-expo group-hover:scale-110',
-              theme.tile,
-              large ? 'size-20 rounded-3xl' : 'size-16 rounded-2xl',
-            )}
-          >
-            <Icon className={large ? 'size-9' : 'size-7'} />
-          </span>
-        </div>
-      </div>
-
-      {flow.length > 0 && (
-        <p className="absolute inset-x-0 bottom-0 truncate border-t border-white/5 bg-navy-950/60 px-5 py-2.5 text-center font-mono text-[11px] tracking-wide text-subtle backdrop-blur-sm">
-          {flow.map((s) => s.node.label).join('  →  ')}
-        </p>
-      )}
+      <ol
+        className={cn(
+          'flex h-full flex-wrap content-center items-center justify-center gap-x-2 gap-y-3 p-6',
+          large && 'lg:flex-col lg:flex-nowrap lg:gap-2.5',
+        )}
+      >
+        {flow.map((stage, i) => (
+          // The arrow travels with the stage it points to, so a line never ends on an arrow.
+          <li key={stage.node.id} className={cn('flex items-center gap-2', large && 'lg:flex-col lg:gap-2.5')}>
+            {i > 0 && <ArrowRight className={cn('size-3.5 shrink-0 text-white/30', large && 'lg:rotate-90')} />}
+            <span className="flex items-center gap-2">
+              <FlowChip node={stage.node} iconClass={theme.text} />
+              {stage.branch && (
+                <>
+                  <span className="h-px w-3 border-t border-dashed border-white/30" />
+                  <FlowChip node={stage.branch.node} iconClass={theme.text} dashed />
+                </>
+              )}
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
+  )
+}
+
+function FlowChip({ node, iconClass, dashed = false }: { node: ArchNode; iconClass: string; dashed?: boolean }) {
+  const Icon = node.icon
+  return (
+    <span
+      className={cn(
+        'flex items-center gap-2 rounded-xl border bg-navy-900/80 px-3 py-2 text-xs font-medium whitespace-nowrap text-ink backdrop-blur-sm',
+        'transition-[border-color,transform] duration-500 ease-out-expo group-hover:border-white/20',
+        dashed ? 'border-dashed border-white/20' : 'border-white/10',
+      )}
+    >
+      <Icon className={cn('size-4 shrink-0', iconClass)} />
+      {node.label}
+    </span>
   )
 }

@@ -71,10 +71,8 @@ export function Navbar() {
             scrolled || menuOpen ? 'glass-strong' : 'border-transparent',
           )}
         >
-          <a href={`#${HOME_ID}`} onClick={(e) => goTo(e, HOME_ID)} aria-label={`${profile.name}, back to top`} className="rounded-xl">
-            {/* Name hidden only at lg, where all seven links need the room */}
-            <Logo showName={false} className="sm:hidden lg:flex xl:hidden" />
-            <Logo className="hidden sm:flex lg:hidden xl:flex" />
+          <a href={`#${HOME_ID}`} onClick={(e) => goTo(e, HOME_ID)} aria-label={`${profile.name}, back to top`} className="flex min-h-11 items-center rounded-xl">
+            <Logo />
           </a>
 
           {/* Desktop links */}

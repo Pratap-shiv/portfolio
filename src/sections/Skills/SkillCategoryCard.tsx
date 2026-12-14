@@ -13,7 +13,7 @@ export function SkillCategoryCard({ category, expanded = false }: Props) {
   const blue = tone === 'blue'
 
   return (
-    <GlassCard glow={tone} interactive className="flex h-full flex-col gap-5">
+    <GlassCard glow={tone} interactive className="flex flex-col gap-5">
       <div className="flex items-center gap-3">
         <span
           className={cn(

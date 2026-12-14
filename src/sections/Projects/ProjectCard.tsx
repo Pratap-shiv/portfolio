@@ -1,5 +1,5 @@
 import type { CSSProperties, PointerEvent } from 'react'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Badge } from '@/components/ui'
 import type { Project } from '@/types'
@@ -101,7 +101,7 @@ export function ProjectCard({ project, onOpen, className }: Props) {
           className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors group-hover:text-electric-300"
         >
           Read case study
-          <ArrowUpRight className="size-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowRight className="size-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
         </span>
       </div>
     </article>

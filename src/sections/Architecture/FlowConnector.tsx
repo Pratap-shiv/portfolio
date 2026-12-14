@@ -47,7 +47,7 @@ export function FlowConnector({ axis, label, active = false }: Props) {
       {label && (
         <span
           className={cn(
-            'absolute font-mono text-[10px] tracking-wide whitespace-nowrap uppercase',
+            'absolute text-xs font-medium whitespace-nowrap',
             active ? 'text-electric-300' : 'text-subtle',
             main
               ? 'top-1/2 left-1/2 ml-3 -translate-y-1/2 lg:top-1/2 lg:left-1/2 lg:ml-0 lg:-translate-x-1/2 lg:-translate-y-[calc(100%+6px)]'

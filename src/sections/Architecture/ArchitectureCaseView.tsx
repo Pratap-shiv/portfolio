@@ -74,7 +74,7 @@ export function ArchitectureCaseView({ data }: { data: ArchitectureCase }) {
                     onFocus={() => setPreview(h.id)}
                     onBlur={() => setPreview(null)}
                     className={cn(
-                      'flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium',
+                      'flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium',
                       'transition-[border-color,background-color,color] duration-200',
                       pressed
                         ? 'border-electric-400/60 bg-electric-500/15 text-white'

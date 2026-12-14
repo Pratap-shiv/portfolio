@@ -39,7 +39,7 @@ function GpaRing({ value, scale }: { value: number; scale: number }) {
           {value}
           <span className="sr-only"> out of {scale}</span>
         </p>
-        <p aria-hidden className="font-mono text-[11px] text-subtle">
+        <p aria-hidden className="font-mono text-xs text-subtle">
           / {scale} GPA
         </p>
       </div>

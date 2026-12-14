@@ -31,7 +31,7 @@ export function ProjectTechStack({ accent, className, tags, groups }: Props) {
     <dl className={cn('grid gap-4 sm:grid-cols-2', className)}>
       {groups.map((group) => (
         <div key={group.label} className="flex flex-col gap-2">
-          <dt className="font-mono text-[11px] tracking-[0.18em] text-subtle uppercase">{group.label}</dt>
+          <dt className="font-mono text-xs tracking-[0.16em] text-subtle uppercase">{group.label}</dt>
           <dd>
             <ul className="flex flex-wrap gap-2">{group.items.map(tag)}</ul>
           </dd>

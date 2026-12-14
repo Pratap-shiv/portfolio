@@ -26,7 +26,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer">
-            <ul className="grid grid-cols-2 gap-x-12 gap-y-3 sm:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-12 sm:grid-cols-3">
               {navItems.map((item) => (
                 <li key={item.id}>
                   <a
@@ -35,7 +35,7 @@ export function Footer() {
                       e.preventDefault()
                       scrollToId(item.id, lenis)
                     }}
-                    className="text-sm text-muted transition-colors hover:text-white"
+                    className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-white"
                   >
                     {item.label}
                   </a>
@@ -51,7 +51,7 @@ export function Footer() {
                   href={social.href}
                   aria-label={social.label}
                   {...(social.platform !== 'email' && { target: '_blank', rel: 'noreferrer' })}
-                  className="glass flex size-10 items-center justify-center rounded-full text-muted transition-[color,border-color] duration-200 hover:border-electric-400/40 hover:text-white"
+                  className="glass flex size-11 items-center justify-center rounded-full text-muted transition-[color,border-color] duration-200 hover:border-electric-400/40 hover:text-white"
                 >
                   <SocialIcon platform={social.platform} className="size-4" />
                 </a>
@@ -65,10 +65,10 @@ export function Footer() {
           <button
             type="button"
             onClick={() => scrollToId(HOME_ID, lenis)}
-            className="group flex items-center gap-2 rounded-full text-muted transition-colors hover:text-white"
+            className="group flex min-h-11 items-center gap-2 rounded-full text-muted transition-colors hover:text-white"
           >
             Back to top
-            <span className="glass flex size-8 items-center justify-center rounded-full transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
+            <span className="glass flex size-9 items-center justify-center rounded-full transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
               <ArrowUp className="size-3.5" />
             </span>
           </button>

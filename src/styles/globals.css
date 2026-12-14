@@ -33,7 +33,7 @@
   /* Text */
   --color-ink: #e6e9f5;
   --color-muted: #94a3b8;
-  --color-subtle: #64748b;
+  --color-subtle: #8391a7;
 
   /* Shadows */
   --shadow-glow-blue: 0 0 0 1px rgb(56 189 248 / 0.25), 0 8px 32px -4px rgb(59 130 246 / 0.45);
@@ -92,9 +92,10 @@
     color: #fff;
   }
 
+  /* Lighter than every selected/active fill, so focus never looks like selection */
   :focus-visible {
-    outline: 2px solid var(--color-electric-400);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-electric-300);
+    outline-offset: 3px;
   }
 }
 

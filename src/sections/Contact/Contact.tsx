@@ -7,7 +7,6 @@ import { sectionEyebrow } from '@/data/navigation'
 import { profile } from '@/data/profile'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { ContactCard } from './ContactCard'
-import { SocialLinks } from './SocialLinks'
 
 export function Contact() {
   const ref = useRef<HTMLElement>(null)
@@ -65,11 +64,10 @@ export function Contact() {
             </dl>
           </div>
 
-          <div data-reveal className="flex flex-wrap items-center gap-5">
+          <div data-reveal>
             <Button href={`mailto:${profile.email}`} size="lg" leftIcon={<Mail aria-hidden className="size-5" />}>
               Email me
             </Button>
-            <SocialLinks links={profile.socials.filter((s) => s.platform !== 'email')} label="Find me online" />
           </div>
         </div>
 

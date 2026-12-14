@@ -27,7 +27,7 @@ export function FilterGroup({ options, value, onChange, label, id, className }: 
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'relative isolate flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors duration-200',
+              'relative isolate flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors duration-200',
               active ? 'border-electric-400/40 text-white' : 'border-white/10 text-muted hover:border-white/20 hover:text-ink',
             )}
           >

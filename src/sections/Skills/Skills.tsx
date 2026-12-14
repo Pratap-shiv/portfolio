@@ -57,7 +57,8 @@ export function Skills() {
         </p>
 
         <div data-reveal>
-          <motion.ul layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {/* Columns, not a grid: each card is as tall as its skills, with no empty space */}
+          <motion.ul layout className={cn(!single && 'gap-5 md:columns-2 lg:columns-3')}>
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((category) => (
                 <motion.li
@@ -67,7 +68,7 @@ export function Skills() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className={cn(single && 'md:col-span-2 lg:col-span-3')}
+                  className="mb-5 break-inside-avoid"
                 >
                   <SkillCategoryCard category={category} expanded={single} />
                 </motion.li>

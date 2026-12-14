@@ -72,7 +72,7 @@ export function ContactCard({ method, className }: { method: ContactMethod; clas
             type="button"
             onClick={() => copy(method.value)}
             className={cn(
-              'inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
+              'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
               status === 'copied'
                 ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300'
                 : 'border-white/10 text-ink hover:border-white/20 hover:bg-white/5 hover:text-white',
