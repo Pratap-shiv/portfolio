@@ -17,9 +17,20 @@ export const navItems: NavItem[] = [
 /** Content sections (everything after the hero), in page order. */
 export const contentSections = navItems.filter((item) => item.id !== HOME_ID)
 
+/**
+ * Every section after the hero, in page order. Education follows Experience
+ * on the page but has no navbar link (it belongs to the career story).
+ */
+export const pageSections: NavItem[] = contentSections.flatMap((item) =>
+  item.id === 'experience' ? [item, { id: 'education', label: 'Education' }] : [item],
+)
+
+/** Sections without their own navbar link, and the link that stays active while they are on screen. */
+export const navAliases: Record<string, string> = { education: 'experience' }
+
 /** Numbered section label, e.g. "01 — About", derived from page order. */
 export function sectionEyebrow(id: string) {
-  const index = contentSections.findIndex((item) => item.id === id)
-  const label = contentSections[index]?.label ?? id
+  const index = pageSections.findIndex((item) => item.id === id)
+  const label = pageSections[index]?.label ?? id
   return `${String(index + 1).padStart(2, '0')} — ${label}`
 }

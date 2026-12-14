@@ -2,9 +2,11 @@ import type { ComponentType } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Footer, Navbar, Section, SmoothScroll } from '@/components/layout'
 import { GlassCard, GradientText, SectionHeading } from '@/components/ui'
-import { contentSections, sectionEyebrow } from '@/data/navigation'
+import { pageSections, sectionEyebrow } from '@/data/navigation'
 import { About } from '@/sections/About'
 import { Architecture } from '@/sections/Architecture'
+import { Education } from '@/sections/Education'
+import { Experience } from '@/sections/Experience'
 import { Hero } from '@/sections/Hero'
 import { Projects } from '@/sections/Projects'
 import { Skills } from '@/sections/Skills'
@@ -20,6 +22,8 @@ const sectionComponents: Partial<Record<string, ComponentType>> = {
   skills: Skills,
   architecture: Architecture,
   projects: Projects,
+  experience: Experience,
+  education: Education,
 }
 
 function SectionPlaceholder({ item }: { item: NavItem }) {
@@ -62,7 +66,7 @@ function App() {
 
           <main id="main" tabIndex={-1} className="relative outline-none">
             <Hero />
-            {contentSections.map((item) => {
+            {pageSections.map((item) => {
               const Component = sectionComponents[item.id]
               return Component ? <Component key={item.id} /> : <SectionPlaceholder key={item.id} item={item} />
             })}

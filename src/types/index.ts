@@ -143,3 +143,51 @@ export type Project = {
   /** Shown when there are no public links */
   linksNote?: string
 }
+
+/* ---------- Experience & Education ---------- */
+
+export type Achievement = {
+  /** Short, prominent value, e.g. "20%" */
+  value: string
+  label: string
+  tone: Tone
+}
+
+export type ExperienceRole = {
+  id: string
+  title: string
+  company: string
+  location: string
+  /** Display dates, e.g. "Mar 2024 – Present" */
+  period: string
+  /** Still in this role (shows a live dot) */
+  current?: boolean
+  project: { name: string; description: string }
+  responsibilities: string[]
+  /** Résumé-backed results shown as highlight tiles */
+  achievements: Achievement[]
+  tags: string[]
+  tone: Tone
+}
+
+export type CareerMilestone = {
+  title: string
+  detail: string
+  from: string
+  to: string
+  /** Display date, e.g. "Mar 2024" */
+  date: string
+  dateTime: string
+  /** Rendered just after (below) this role in the timeline */
+  afterRoleId: string
+}
+
+export type EducationEntry = {
+  degree: string
+  field: string
+  institution: string
+  location: string
+  university: string
+  period: string
+  gpa: { value: number; scale: number }
+}

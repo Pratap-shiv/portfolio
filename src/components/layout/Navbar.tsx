@@ -4,7 +4,7 @@ import { useLenis } from 'lenis/react'
 import { FileText, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { scrollToId } from '@/lib/scroll'
-import { HOME_ID, navItems } from '@/data/navigation'
+import { HOME_ID, navItems, navAliases } from '@/data/navigation'
 import { profile } from '@/data/profile'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { useScrolled } from '@/hooks/useScrolled'
@@ -12,11 +12,13 @@ import { Button } from '@/components/ui'
 import { Container } from './Container'
 import { Logo } from './Logo'
 
-const sectionIds = navItems.map((item) => item.id)
+// Also watch sections without a link (Education) so their parent link stays active
+const sectionIds = [...navItems.map((item) => item.id), ...Object.keys(navAliases)]
 
 export function Navbar() {
   const scrolled = useScrolled(16)
-  const active = useActiveSection(sectionIds)
+  const visible = useActiveSection(sectionIds)
+  const active = visible ? (navAliases[visible] ?? visible) : null
   const lenis = useLenis()
   const [menuOpen, setMenuOpen] = useState(false)
 
