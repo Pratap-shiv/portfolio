@@ -9,7 +9,7 @@ export const profile = {
   location: 'Noida, India',
   email: 'shivpratapnbd@gmail.com',
   /** Served from /public. */
-  resumeUrl: '/resume.pdf',
+  resumeUrl: `${import.meta.env.BASE_URL}resume.pdf`,
   /** File name used when the résumé is downloaded. */
   resumeFileName: 'Shiv-Pratap-Resume.pdf',
   /** Portfolio URL from the résumé header */

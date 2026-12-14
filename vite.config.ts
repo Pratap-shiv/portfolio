@@ -34,6 +34,8 @@ function siteUrlTags(siteUrl: string | undefined): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   return {
+    // Sub-path the site is served from, e.g. /portfolio/ on GitHub Pages (see .env.production).
+    base: env.VITE_BASE_PATH || '/',
     plugins: [react(), tailwindcss(), siteUrlTags(env.VITE_SITE_URL)],
     resolve: {
       alias: {
