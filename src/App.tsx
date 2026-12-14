@@ -6,6 +6,7 @@ import { contentSections, sectionEyebrow } from '@/data/navigation'
 import { About } from '@/sections/About'
 import { Architecture } from '@/sections/Architecture'
 import { Hero } from '@/sections/Hero'
+import { Projects } from '@/sections/Projects'
 import { Skills } from '@/sections/Skills'
 import type { NavItem } from '@/types'
 
@@ -18,6 +19,7 @@ const sectionComponents: Partial<Record<string, ComponentType>> = {
   about: About,
   skills: Skills,
   architecture: Architecture,
+  projects: Projects,
 }
 
 function SectionPlaceholder({ item }: { item: NavItem }) {

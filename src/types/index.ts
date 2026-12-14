@@ -84,3 +84,62 @@ export type ArchitectureCase = {
   roadmap?: string[]
   link?: { label: string; href: string }
 }
+
+/* ---------- Projects ---------- */
+
+/** Visual identity of a project: colour treatment and background pattern. */
+export type ProjectAccent = 'blue' | 'purple' | 'aurora'
+
+export type ProjectFeature = {
+  label: string
+  detail: string
+}
+
+export type StackGroup = {
+  label: string
+  items: string[]
+}
+
+export type ProjectLink = {
+  label: string
+  href: string
+  kind: 'github' | 'demo'
+}
+
+export type Project = {
+  id: string
+  name: string
+  /** Short category line above the name, e.g. "Flagship · Government platform" */
+  category: string
+  tagline: string
+  role: string
+  organisation: string
+  period: string
+  status: { label: string; kind: 'production' | 'development' }
+  /** Shown as the large, full-width card */
+  featured?: boolean
+  accent: ProjectAccent
+  icon: IconComponent
+  /** Card copy: one or two sentences */
+  summary: string
+  /** Three short wins shown on the card */
+  cardHighlights: string[]
+  /** Technologies shown as tags on the card */
+  tags: string[]
+
+  /* Case study */
+  overview: string
+  challenge: string
+  contribution: string[]
+  /** Built and running today */
+  implementation: ProjectFeature[]
+  /** Planned, not built yet */
+  roadmap?: string[]
+  /** Id of the matching entry in data/architecture.ts */
+  architectureId: string
+  stack: StackGroup[]
+  outcomes: string[]
+  links?: ProjectLink[]
+  /** Shown when there are no public links */
+  linksNote?: string
+}
