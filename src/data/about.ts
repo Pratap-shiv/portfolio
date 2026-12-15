@@ -4,10 +4,10 @@ import type { StatHighlight } from '@/types'
 // Source: public/resume.pdf (Dec 2026). Keep every claim here traceable to the résumé.
 
 export const aboutIntro: string[] = [
-  "I am Shiv Pratap, a Full Stack Engineer with 4+ years building production Java / Spring Boot systems for government clients, including CONCOR, one of India's largest rail-freight operators.",
+  "I am Shiv Pratap, a backend software engineer with 4+ years building production Java / Spring Boot systems for government clients, including CONCOR, one of India's largest rail-freight operators.",
   'I built and owned the backend of MI-Census, a government census platform serving 50,000+ users, and was promoted from Junior to Software Engineer in 19 months.',
   'My strengths are REST API design, Hibernate/JPA, SQL performance tuning and security hardening, and I have owned delivery end to end, through production deployment and zero-downtime go-live.',
-  "I'm currently building SmartDesk, an open-source Spring Boot project with Docker Compose, PostgreSQL and Redis caching.",
+  "I'm currently building SmartDesk, an open-source Spring Boot project with Docker Compose, PostgreSQL, Redis caching and rate limiting.",
 ]
 
 export const aboutHighlights: StatHighlight[] = [

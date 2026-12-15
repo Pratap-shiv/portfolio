@@ -1,6 +1,6 @@
 # Shiv Pratap — Portfolio
 
-Personal portfolio of Shiv Pratap, Java Full Stack Engineer.
+Personal portfolio of Shiv Pratap, Backend Software Engineer.
 
 ## Stack
 

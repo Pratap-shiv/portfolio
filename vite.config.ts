@@ -24,7 +24,7 @@ function siteUrlTags(siteUrl: string | undefined): Plugin {
       meta({ property: 'og:image', content: image })
       meta({ property: 'og:image:width', content: '1200' })
       meta({ property: 'og:image:height', content: '630' })
-      meta({ property: 'og:image:alt', content: 'Shiv Pratap, Java Full Stack Engineer' })
+      meta({ property: 'og:image:alt', content: 'Shiv Pratap, Backend Software Engineer' })
       meta({ name: 'twitter:image', content: image })
       return tags
     },

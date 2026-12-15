@@ -164,14 +164,14 @@ export const projects: Project[] = [
     accent: 'aurora',
     icon: Ticket,
     summary:
-      'A ticket-service REST API running as a Docker Compose stack with PostgreSQL and Redis caching. Built in the open and actively in development.',
-    cardHighlights: ['Redis-cached ticket reads', 'Flyway-owned schema', 'Health-checked Compose stack'],
+      'A ticket-service REST API running as a Docker Compose stack with PostgreSQL, Redis caching and rate limiting. It keeps serving tickets when Redis is down. Built in the open and actively in development.',
+    cardHighlights: ['Redis-cached ticket reads', 'Keeps working when Redis is down', 'Rate-limited ticket creation'],
     tags: ['Java 21', 'Spring Boot 4', 'Spring Data JPA', 'PostgreSQL 16', 'Redis', 'Flyway', 'Docker Compose'],
 
     overview:
       'SmartDesk is my open-source helpdesk platform. Its ticket service exposes a REST API to create, list, fetch and update the status of tickets, and runs as a Docker Compose stack with PostgreSQL 16 and Redis.',
     challenge:
-      'Support teams need a dependable way to log and track tickets. I am using SmartDesk to build that service the way production teams do: versioned schema migrations, consistent error responses, caching for repeat reads and a reproducible containerized environment.',
+      'Support teams need a dependable way to log and track tickets. I am using SmartDesk to build that service the way production teams do: versioned schema migrations, consistent error responses, caching for repeat reads, graceful handling of a Redis outage and a reproducible containerized environment.',
     contribution: [
       'Solo project: design, implementation and infrastructure',
       'Designed the ticket-service REST API and its Flyway-managed schema',
@@ -185,7 +185,15 @@ export const projects: Project[] = [
       },
       {
         label: 'Redis caching',
-        detail: 'Ticket reads cached with Spring Cache, a JSON serializer and a 10-minute TTL. SQL logs confirm repeat reads are served from Redis without hitting the database.',
+        detail: 'Ticket reads cached with Spring Cache, a JSON serializer and a 10-minute TTL, and refreshed when a ticket changes status. SQL logs confirm repeat reads are served from Redis without hitting the database.',
+      },
+      {
+        label: 'Redis outage fallback',
+        detail: 'With 1-second timeouts and a cache error handler, reads fall back to PostgreSQL when Redis is down. The same request went from a 500 error after 60 seconds to a 200 in about 1.2 seconds.',
+      },
+      {
+        label: 'Rate limiting',
+        detail: 'Each IP can create 5 tickets per minute, then gets HTTP 429 with Retry-After. A Lua script increments the Redis counter and sets its expiry atomically.',
       },
       {
         label: 'Database migrations',
@@ -197,10 +205,10 @@ export const projects: Project[] = [
       },
       {
         label: 'Service health checks',
-        detail: 'The app container starts only after PostgreSQL and Redis pass their health checks.',
+        detail: 'The app container starts only after PostgreSQL and Redis pass their health checks. Its own check covers the app and PostgreSQL, so a Redis outage does not mark it unhealthy.',
       },
     ],
-    roadmap: ['Cache eviction', 'Rate limiting', 'Kafka-based notification service', 'API gateway', 'Testcontainers tests', 'CI pipeline'],
+    roadmap: ['Kafka-based notification service', 'API gateway', 'Testcontainers tests', 'CI pipeline'],
     architectureId: 'smartdesk',
     stack: [
       { label: 'Backend', items: ['Java 21', 'Spring Boot 4', 'Spring Data JPA', 'Bean Validation'] },
@@ -210,6 +218,7 @@ export const projects: Project[] = [
     outcomes: [
       'Ticket-service API (create, list, get, status update) implemented and running in Docker Compose',
       'Repeat ticket reads served from Redis without hitting the database, verified through SQL logs',
+      'Reads during a Redis outage: from a 500 error after 60 seconds to a 200 in about 1.2 seconds',
     ],
     links: [{ label: 'View on GitHub', href: 'https://github.com/Pratap-shiv/smartdesk', kind: 'github' }],
   },

@@ -38,7 +38,7 @@ export const skillCategories: SkillCategory[] = [
     name: 'Caching',
     icon: Zap,
     tone: 'blue',
-    skills: ['Redis', 'Spring Cache', 'TTL'],
+    skills: ['Redis', 'Spring Cache', 'TTL', 'Redis Lua Scripts'],
   },
   {
     id: 'frontend',

@@ -140,7 +140,7 @@ export const architectureCases: ArchitectureCase[] = [
       { node: { id: 'api', label: 'REST API', detail: 'Ticket endpoints', icon: Webhook } },
       {
         node: { id: 'spring', label: 'Spring Boot', detail: 'Java 21 · Spring Boot 4', icon: JavaMark },
-        branch: { node: { id: 'redis', label: 'Redis', detail: 'Spring Cache · 10-min TTL', icon: Zap }, linkLabel: 'cached reads' },
+        branch: { node: { id: 'redis', label: 'Redis', detail: 'Cache · Rate limit', icon: Zap }, linkLabel: 'cached reads' },
       },
       { node: { id: 'postgres', label: 'PostgreSQL', detail: 'v16 · Flyway schema', icon: Database } },
     ],
@@ -166,8 +166,20 @@ export const architectureCases: ArchitectureCase[] = [
       {
         id: 'redis-cache',
         label: 'Redis caching',
-        detail: 'Ticket reads are cached with Spring Cache, a JSON serializer and a 10-minute TTL. SQL logs confirm repeat reads are served from Redis without hitting the database.',
+        detail: 'Ticket reads are cached with Spring Cache, a JSON serializer and a 10-minute TTL, and refreshed when a ticket changes status. SQL logs confirm repeat reads are served from Redis without hitting the database.',
         nodes: ['spring', 'redis'],
+      },
+      {
+        id: 'redis-fallback',
+        label: 'Redis fallback',
+        detail: 'With 1-second timeouts and a cache error handler, reads fall back to PostgreSQL when Redis is down.',
+        nodes: ['spring', 'redis', 'postgres'],
+      },
+      {
+        id: 'rate-limit',
+        label: 'Rate limiting',
+        detail: 'Each IP can create 5 tickets per minute, then gets HTTP 429. A Lua script keeps the Redis counter and its expiry atomic.',
+        nodes: ['api', 'spring', 'redis'],
       },
       {
         id: 'compose',
@@ -178,12 +190,15 @@ export const architectureCases: ArchitectureCase[] = [
       {
         id: 'health',
         label: 'Health checks',
-        detail: 'The app container starts only after PostgreSQL and Redis pass their health checks.',
+        detail: 'The app container starts only after PostgreSQL and Redis pass their health checks. Its own check ignores Redis, so a Redis outage does not mark it unhealthy.',
         nodes: ['spring', 'postgres', 'redis'],
       },
     ],
-    outcomes: ['Repeat ticket reads served from Redis without hitting the database, verified through SQL logs'],
-    roadmap: ['Cache eviction', 'Rate limiting', 'Kafka-based notification service', 'API gateway', 'Testcontainers tests', 'CI pipeline'],
+    outcomes: [
+      'Repeat ticket reads served from Redis without hitting the database, verified through SQL logs',
+      'Reads during a Redis outage: from a 500 error after 60 seconds to a 200 in about 1.2 seconds',
+    ],
+    roadmap: ['Kafka-based notification service', 'API gateway', 'Testcontainers tests', 'CI pipeline'],
     link: { label: 'View on GitHub', href: 'https://github.com/Pratap-shiv/smartdesk' },
   },
 ]

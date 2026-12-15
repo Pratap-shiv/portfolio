@@ -4,7 +4,7 @@ import type { SocialLink } from '@/types'
 export const profile = {
   name: 'Shiv Pratap',
   initials: 'SP',
-  role: 'Java Full Stack Engineer',
+  role: 'Backend Software Engineer',
   yearsOfExperience: 4,
   location: 'Noida, India',
   email: 'shivpratapnbd@gmail.com',
